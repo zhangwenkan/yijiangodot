@@ -471,6 +471,11 @@ void main() {
     // Original order: C1=Atmosphere.rgb+Atmosphere.a*C0, C2=Height.rgb+Height.a*C1.
     // Godot input already includes Height. This algebra avoids dividing by transmittance.
     vec3 result=atmosphere.a*color.rgb + height.a*atmosphere.rgb +(1.0-atmosphere.a)*height.rgb;
+    // Only an audited clear-sky input has not received H before this pass.
+    // Geometry and already-height-fogged sky retain the original algebra above.
+    if (sky && params.hf_layer0.w < 0.5) {
+        result=height.rgb + height.a*(atmosphere.rgb + atmosphere.a*color.rgb);
+    }
     bool valid=!(any(isnan(result)) || any(isinf(result)));
     vec4 output_color=vec4(valid?result:color.rgb,color.a);
     if(valid) imageStore(scene_color,pixel,output_color);

@@ -98,10 +98,17 @@ func capture(scene_root: Node, world: Node3D, source_environment: Environment, o
 	var compositor := Compositor.new()
 	compositor.compositor_effects = [_reader]
 	if not source_atmosphere_slug.is_empty():
+		var sky_policy: Dictionary=load("res://source_atmosphere_candidate/source_sky_height_fog_policy.gd").resolve(capture_environment)
+		report["sky_height_fog_policy"]=sky_policy
+		if sky_policy.status!="applied":
+			_cleanup()
+			_busy=false
+			return {"error":str(sky_policy.reason),"report":report}
 		var atmosphere = load("res://source_atmosphere_candidate/source_atmosphere_effect.gd").new()
 		var atmosphere_report: Dictionary = atmosphere.configure(
 			"res://source_atmosphere_candidate/"+source_atmosphere_slug+"-atmosphere.json",
-			"res://source_lighting_candidate/"+source_atmosphere_slug+"-height-fog.json", {"reflection_capture":true})
+			"res://source_lighting_candidate/"+source_atmosphere_slug+"-height-fog.json", {"reflection_capture":true,
+				"sky_input_has_height_fog":sky_policy.sky_input_has_height_fog,"sky_input_policy":sky_policy})
 		report["atmosphere"] = atmosphere_report
 		if atmosphere_report.has("error"):
 			_cleanup()
@@ -315,6 +322,8 @@ func _mask_and_measure(image: Image, face: int) -> Dictionary:
 	return {"mean_rgb":[mean.x,mean.y,mean.z],"maximum_rgb":maximum,"invalid_pixels":invalid}
 
 func _cleanup() -> void:
+	if is_instance_valid(_camera) and _camera.get_parent()==null:
+		_camera.free()
 	if is_instance_valid(_viewport):
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		_viewport.queue_free()

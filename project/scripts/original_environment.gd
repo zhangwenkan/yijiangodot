@@ -123,7 +123,9 @@ func _setup_lighting(camera: Camera3D) -> void:
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 	environment.sky = sky
-	environment.background_mode = Environment.BG_SKY
+	# Source sky cards and AtmosphericFog draw over clear color; Ocean cube remains material-local.
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color.BLACK
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES

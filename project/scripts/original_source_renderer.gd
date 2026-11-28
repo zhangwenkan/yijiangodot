@@ -110,11 +110,20 @@ func setup(scene: Node, enable_distortion := false, enable_atmosphere := false) 
 		report["water_distortion"] = water_binding.configure(scene, distortion)
 		_compositor.compositor_effects = [distortion, bloom, film]
 	if enable_atmosphere:
+		var sky_policy: Dictionary=load("res://source_atmosphere_candidate/source_sky_height_fog_policy.gd").resolve(_environment)
+		report["sky_height_fog_policy"]=sky_policy
+		if sky_policy.status!="applied":
+			var rollback := shutdown()
+			report.status="unsupported"
+			report["reason"]=sky_policy.reason
+			report["rollback"]=rollback
+			return report
 		atmosphere = load("res://source_atmosphere_candidate/source_atmosphere_adapter.gd").new()
 		add_child(atmosphere)
 		report["atmosphere"] = atmosphere.install(scene.camera,
 			"res://source_atmosphere_candidate/"+scene.slug+"-atmosphere.json",
-			"res://source_lighting_candidate/"+scene.slug+"-height-fog.json",{})
+			"res://source_lighting_candidate/"+scene.slug+"-height-fog.json",{
+				"sky_input_has_height_fog":sky_policy.sky_input_has_height_fog,"sky_input_policy":sky_policy})
 		atmosphere.attach_house_driver(scene.house_driver)
 	depth_of_field = load("res://source_hdr_dof_candidate/source_hdr_dof_adapter.gd").new()
 	add_child(depth_of_field)

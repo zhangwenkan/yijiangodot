@@ -145,3 +145,13 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - 本轮详细范围、按美术划分的验收标准、证据与剩余边界见 `docs/ART_FIDELITY_PROGRESS_20261129.md`。默认TLV、反射/BRDF、景深及微动态仍按真实证据逐项推进，不用统一降亮/去色、删灯或固定倍率冒称原效果。
 - 本轮两图水反射隔离完成，无名55.875秒/游仙28.485秒均exit0，冻结重复与恢复exact；独审99/352项通过。原公式主要增红稍提亮，未解决主要蓝亮，不接默认试玩。小型可复用工具在`tools/verification/water_brdf/`，默认不加载；后续优先查实际反射cube内容和Water/Ocean分层贡献，不重复把公式替换当预定答案。原版云影强变化，沙草单帧亮白不能直接归为曝光错误。
 - 新正常速度录像含无名连续往返及游仙实际穿门返回，默认效果/time_scale1/TLV关闭。无名无损母版去掉开头1.7秒桌面取景等待，后续1148帧/38.3秒逐帧YUV与原片后缀一致；页面使用同时间戳/帧时长的H264压缩预览，不继承逐像素一致结论，无变速/调色；游仙30秒原片。两片已在浏览器实际播放，暂停和归零正常。30fps是采集设置，不能记作游戏帧率；旧取景失败/等待超时保留。阶段对照入口`artifacts/art-fidelity-20261129/index.html`、证据`workbench/reports/art-fidelity-20261129/`，不把本次定位/录制完成记为美术验收。
+
+
+## 天空高度雾与反射输入修正（2026-11-29）
+
+- 原height-fog先注入旧sky，reflection随后替换为无FOG sky，AtmosphericFog计算却假定输入已带H；已用实际Environment策略修正仅depth0未带H的天空合成，几何原式保持。BG_COLOR黑底替代误作全局天空的Ocean cube，原天空卡/大气/材质内Ocean cube保留。两图corrected-black反射与SH9同源成对更新，不用只改反射或未补雾黑底版本。
+- 新策略只接受明确清色或审核过完整Shader指纹；未知返回unsupported并清理/回滚。320B UBO原hf_layer0.w padding为输入标志，默认true保留旧调用语义，实际main/capture传false。捕获提前拒绝的未挂载Camera已补释放，正常路径归viewport释放。
+- 实际生产默认124.672秒exit0clean，无名→游仙→无名重载/15个set_inside状态/室内shutdown通过；非实际穿门或屋内构图验收。生产capture103.844秒exit0clean，两图各2次六面raw重复与冻结主图恢复exact，额外无名1→0→1运行恢复通过。独立CPU v2 258项通过；首稿status误判/路径错误保留，未改图像或阈值。
+- 无名组合651/651过；游仙638/651，11组repeat每组3–28像素max1，旧态也变，固定水ROI相同，另2为派生失败。guarded候选两图等价图exact，但游仙v1 480.578秒timeout，v2有2repeat失败；全保留，不称长期稳定。天空float32验证支持遗漏修正，不是原UE GPU逐像素证据。
+- 实看后水仍偏鲜青蓝，游仙远海仍较深。完整美术还原未完成，不按参数覆盖虚报百分比。默认实时TLV继续关闭。下一步核对原运行时反射内容/捕获时刻、远海层次与动态相位；不统一降亮/去饱和、删水层或删灯。无名旧water-center被遮挡无效，不可用来证明水不敏感。
+- 本轮入口artifacts/sky-fog-restoration-20261129/index.html；证据workbench/reports/sky-fog-restoration-20261129/evidence/，旧生产备份同级deployment/。页面两图/机位/滑块已实测，原版单独未锁相展示。没有新运动录像，不拿旧视频充本轮。详见docs/SKY_FOG_RESTORATION_20261129.md；核心工具tools/verification/sky_fog/，原38个未跟踪uid保持。

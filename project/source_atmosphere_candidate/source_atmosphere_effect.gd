@@ -25,6 +25,7 @@ var _texture_data: Dictionary = {}
 var _source := ""
 var _sun_scale := 1.0
 var _capture := false
+var _sky_input_has_height_fog := true
 var _mutex := Mutex.new()
 
 func _init() -> void:
@@ -44,6 +45,9 @@ func configure(atmosphere_policy: String, height_policy: String, options: Dictio
 		return {"error":"Map mismatch or invalid source precompute"}
 	_source = FileAccess.get_file_as_string(get_script().resource_path.get_base_dir().path_join("source_atmosphere_compute.glsl.txt"))
 	if _source.is_empty(): return {"error":"Missing adjacent compute shader"}
+	var sky_fog: Variant=options.get("sky_input_has_height_fog",true)
+	if not sky_fog is bool: return {"error":"sky_input_has_height_fog must be bool"}
+	_sky_input_has_height_fog=sky_fog
 	_policy = p
 	_height = h
 	_capture = bool(options.get("reflection_capture",false))
@@ -59,7 +63,11 @@ func configure(atmosphere_policy: String, height_policy: String, options: Dictio
 		_texture_data[name] = data
 	report = {"status":"initializing","map":p.map,"frames":0,"reflection_capture":_capture,
 		"stage":"PRE_TRANSPARENT: includes opaque and sky; excludes transparent material draws",
-		"composition":"A.t*C_height + H.t*A.rgb + (1-A.t)*H.rgb",
+		"composition":"A.t*C_height + H.t*A.rgb + (1-A.t)*H.rgb for geometry/already-fogged sky; H.rgb + H.t*(A.rgb + A.t*C0) for unfogged sky",
+		"sky_input_has_height_fog":_sky_input_has_height_fog,
+		"sky_input_policy":options.get("sky_input_policy",{"status":"explicit_option" if options.has("sky_input_has_height_fog") else "legacy_default","sky_input_has_height_fog":_sky_input_has_height_fog}),
+		"composition_existing_height":"A.t*C_height + H.t*A.rgb + (1-A.t)*H.rgb",
+		"composition_unfogged_sky":"H.rgb + H.t*(A.rgb + A.t*C0)",
 		"source_texture_sha256":{},
 		"limits":["Cross-engine candidate, requires GPU validation.",
 			"Original LightShaftMask is not reconstructed.",
@@ -185,8 +193,11 @@ func _buffer(scene: RenderSceneData) -> PackedByteArray:
 	_append(values,[direction[0],direction[1],direction[2],_policy.inscatter_altitude_samples])
 	var disk: Array = _policy.sun_luminance_linear
 	_append(values,[disk[0],disk[1],disk[2],1.0 if bool(_policy.disable_ground_scattering) else 0.0])
-	for layer in _height.layers:
-		_append(values,[layer.density_per_cm,layer.falloff_per_cm,layer.height_cm,0.0])
+	for layer_index in _height.layers.size():
+		var layer: Dictionary=_height.layers[layer_index]
+		# Existing hf_layer0.w padding carries sky-input policy; UBO remains 320 bytes.
+		var sky_flag := (1.0 if _sky_input_has_height_fog else 0.0) if layer_index==0 else 0.0
+		_append(values,[layer.density_per_cm,layer.falloff_per_cm,layer.height_cm,sky_flag])
 	color = _height.color_linear
 	_append(values,[color[0],color[1],color[2],_height.max_opacity])
 	direction = _height.direction_godot
