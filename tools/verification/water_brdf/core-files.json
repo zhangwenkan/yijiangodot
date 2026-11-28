@@ -1,0 +1,60 @@
+{
+  "schema": "water_brdf_core_files_v2",
+  "suggested_destination": "tools/verification/water_brdf",
+  "files": [
+    {
+      "source": "source_water_brdf_adapter.gd",
+      "destination": "source_water_brdf_adapter.gd",
+      "bytes": 14230,
+      "sha256": "f9fc886206abf6cecf80add2956b3547b26f5133464f0970500b389a8caec441"
+    },
+    {
+      "source": "source_water_brdf.gdshaderinc",
+      "destination": "source_water_brdf.gdshaderinc",
+      "bytes": 1222,
+      "sha256": "d1fe2d2dff2f3587f1cd8e7790db6f3102780b66810ff543860b8d56ae8fc72b"
+    },
+    {
+      "source": "water_brdf_tail.gdshaderinc",
+      "destination": "water_brdf_tail.gdshaderinc",
+      "bytes": 1449,
+      "sha256": "6a0738eaa82bdc75abae817cf92f7a666684df4bb2175132a1e50116d024c4d8"
+    },
+    {
+      "source": "verify_water_brdf.gd",
+      "destination": "verify_water_brdf.gd",
+      "bytes": 9058,
+      "sha256": "8012efe7ad1764e3dbc98eab4de66f6863473e5dc57d0852bc6fb6f2612f3ce5"
+    },
+    {
+      "source": "verify_water_brdf_cpu.py",
+      "destination": "verify_water_brdf_cpu.py",
+      "bytes": 9059,
+      "sha256": "f8ca4475da36c870063a4e9549e075cd743ca6098c822d349e74830589649eac"
+    },
+    {
+      "source": "audit_water_brdf_gpu.py",
+      "destination": "audit_water_brdf_gpu.py",
+      "bytes": 16570,
+      "sha256": "167cf48e9ddfc1a1ac2ec7c6e84a82d4252ea3b53535deacc1eeb2c82571e3ce"
+    },
+    {
+      "source": "roi-policy.json",
+      "destination": "roi-policy.json",
+      "bytes": 1500,
+      "sha256": "d4acb674d95fec777b1f27803aff01cc19d2b6dcc4f37ba3baae0ca643afbddd"
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "bytes": 6299,
+      "sha256": "d1c4729b50fc77f7b43711a32a6acf2a67d0a2ccc2b6ef7fe211e06d7e73c4f1"
+    }
+  ],
+  "also_include_manifest": "core-files.json",
+  "total_payload_bytes": 59387,
+  "default_runtime_enabled": false,
+  "mutates_project_automatically": false,
+  "exclude": "Everything not listed above: binary/source game assets, captured cubemaps, PNG/video evidence, reports/logs, the headless-only project.godot, smoke checks and this staging manifest builder.",
+  "local_source_dependency": "CPU source audit expects the separate local workbench/reports tree; it fails explicitly when the reference assembly/source is unavailable."
+}

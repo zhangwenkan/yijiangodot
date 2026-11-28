@@ -1,0 +1,25 @@
+{
+  "schema": "water_brdf_display_roi_v1",
+  "selection_basis": "Visually selected only from default-v4/wuming-0.png and youxian-0.png before examining water BRDF A/B deltas. Fixed default camera only; these are screen rectangles, not GPU material ID masks.",
+  "reference_size": [1280, 720],
+  "coordinates": "integer [left, top, right, bottom), in reference pixels; no per-run resizing/reselection",
+  "maps": {
+    "wuming": {
+      "reference": "../default-v4/wuming-0.png",
+      "rois": {
+        "central_water": [550, 235, 775, 365],
+        "lower_left_nearshore": [45, 645, 320, 705]
+      }
+    },
+    "youxian": {
+      "reference": "../default-v4/youxian-0.png",
+      "rois": {
+        "left_far_sea": [25, 50, 210, 160],
+        "left_nearshore": [8, 285, 65, 425]
+      }
+    }
+  },
+  "metric_domain": "decoded display-encoded RGB 0..255; Y = 0.2126 R + 0.7152 G + 0.0722 B; not HDR radiance or linear luminance",
+  "positive_control": "Production vs environment-reflection-off, raw Godot vs reflection-off, and raw native vs reflection-off must each change at least one pixel in the union of predefined visible-water ROIs. Individual ROI no-effect remains explicitly reported. Mode1 vs mode2 may correctly be identical and is not required nonzero.",
+  "interpretation": "Mode0 vs mode1 also changes captured-sky convolution/pre-filtering. Mode1 vs mode2 is the matched-raw-cube BRDF diagnostic. These are not original UE reference comparisons and do not establish art acceptance."
+}
