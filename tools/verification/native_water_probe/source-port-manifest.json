@@ -1,0 +1,18 @@
+{
+  "scope": "Source only; no captures, target buffers, original DXBC, or disassembly bundled.",
+  "draft": true,
+  "source_sha256": {
+    "native_pixel_debug.py": "6433b5edc1dd0b07a4072ef504eb767631937159bd15b19403a451142c2e3bc2",
+    "native_gpu_instrument.py": "53090fe3221f6797f87cdcb8c686678f0d4c5b7dc078c3c80949c657528c7d00"
+  },
+  "changes": [
+    "Absolute configurable inputs; fresh output root.",
+    "Portable sibling imports; no fixed workspace path.",
+    "All tool-owned output stays within config.output_dir.",
+    "Explicit evidence_collected status; nonzero strict-failure exit.",
+    "Input hashes before/after include capture, config, patches and source scripts.",
+    "Nested finally cleanup retains FreeTrace and capture shutdown on evidence/controller errors.",
+    "Unconfirmed replacement reflection hash is an explicit strict failure."
+  ],
+  "source_sha256_scope": "Hashes of the historical pre-port input scripts; not hashes of the current portable files. Original inputs are preserved in the local evidence archive."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "native_water_patch_generation_method_v1",
+  "source_shader_sha256": "98fbebe9dc979ea1a0a50fd41055922683af85e5644dd222f1d377cf75aeb79f",
+  "original_binary_included": false,
+  "executable_generator_included": false,
+  "cpu_generation_method": [
+    "Read the locally extracted matching DXBC and numbered disassembly; verify source SHA-256.",
+    "Parse DXBC chunks and recompute the ComputeHashRetail checksum; require exact original checksum and byte-for-byte container reconstruction.",
+    "Identify SHEX, retain original declaration tokens, and require 624 original executable operations with MUL at 0 and RET at 623.",
+    "For a prefix probe, require closed control-flow scopes through last_original_op, preserve that original prefix byte-for-byte, append MOV o0.xyz from the specified register lanes, MOV o0.w = 1, then RET.",
+    "Update SHEX word count, container chunk offsets/length, and retail checksum; preserve all other chunks exactly.",
+    "Run local Windows D3DDisassemble, check expected MOV, and record complete output SHA-256. Disassembly success is CPU validation only.",
+    "Keep generated binaries and assembly in a fresh external evidence directory; pass only paths and hashes to the replay configuration."
+  ],
+  "source_format_references": [
+    "Microsoft DirectX-Headers: D3D12TokenizedProgramFormat.hpp",
+    "Microsoft DirectXShaderCompiler: ComputeHashRetail in lib/DxilHash/DxilHash.cpp"
+  ],
+  "prefix_probes": [
+    {"name": "native-water-rain-rg", "last_original_op": 176, "rgb": "r5.z, r5.w, 0", "meaning": "Raw sampled rain RG"},
+    {"name": "native-water-rain-z", "last_original_op": 181, "rgb": "r6.x, r6.x, r6.x", "meaning": "Rain normal z before xy power scaling"},
+    {"name": "native-water-world-normal", "last_original_op": 195, "rgb": "r0.x, r0.y, r0.z", "meaning": "Signed normalized world normal"},
+    {"name": "native-water-base-rgb", "last_original_op": 283, "rgb": "r4.y, r4.z, r4.w", "meaning": "Final base color after foam and rain"},
+    {"name": "native-water-metallic", "last_original_op": 284, "rgb": "r1.y, r1.y, r1.y", "meaning": "Metallic"},
+    {"name": "native-water-surface-alpha", "last_original_op": 291, "rgb": "r5.w, r5.w, r5.w", "meaning": "Original surface opacity; diagnostic output alpha is one"},
+    {"name": "native-water-env-radiance", "last_original_op": 460, "rgb": "r2.x, r2.y, r2.z", "meaning": "Environment radiance after sky gain and probe merge"},
+    {"name": "native-water-env-brdf", "last_original_op": 471, "rgb": "r8.x, r8.y, r8.z", "meaning": "Environment BRDF multiplier"},
+    {"name": "native-water-lit-before-fog", "last_original_op": 620, "rgb": "r0.x, r0.y, r0.z", "meaning": "Assembled lighting including emission before vertex atmosphere and preExposure"}
+  ],
+  "minimal_rain_z_one_probe": {
+    "name": "native-water-rain-z-one",
+    "original_op": 185,
+    "require_mul_opcode": 56,
+    "require_instruction_length_dwords": 7,
+    "require_original_operand_dwords_after_opcode": ["00100042", "00000009", "0010003a", "00000002", "0010000a", "00000006"],
+    "replace_last_two_dwords_with": ["00004001", "3f800000"],
+    "allowed_changes": "Only those two SHEX operand DWORDs and 16 container checksum bytes; no prefix truncation, no other shader changes."
+  },
+  "limits": [
+    "These operation offsets apply only to the exact source shader hash.",
+    "Prefix output may change driver liveness or optimization; it is diagnostic evidence rather than an unchanged-shader register readback.",
+    "Signed/NaN/nonfinite intermediate values must not be silently coerced into convenient finite inputs.",
+    "Original images, shaders, and captures are intentionally absent from this core package."
+  ]
+}

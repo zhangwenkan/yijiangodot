@@ -478,8 +478,8 @@ func set_source_house_lighting(inside: bool, source: Dictionary) -> void:
 	set_meta("source_house_interior", inside)
 
 func _recovered_water_texture(texture_name: String) -> Texture2D:
-	# Preserve source BC5 blocks and the entire cooked mip chain. PNG extraction
-	# had retained only level zero; no change to normal strength or color space.
+	# Preserve source BC1/BC5 blocks and the entire cooked mip chain. PNG extraction
+	# had retained only level zero; no change to texture values or color space.
 	var native_path := "res://assets/environment/textures/%s_native.dds" % texture_name
 	if ResourceLoader.exists(native_path):
 		return load(native_path) as Texture2D

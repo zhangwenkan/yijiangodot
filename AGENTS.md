@@ -167,3 +167,13 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - 近岸鲜青蓝与亮度、反射乘色/BRDF/预滤波/透明受光及完整实时TLV仍待核对，默认TLV关闭；原运行show flags、GPU LUT内容及无名原生分支等缺口保留。美术尽可能100%是目标，尚未完成或验收，不按参数/测试覆盖推算进度百分比。
 
 - 正式default另有游仙首次室外恢复781px max6/255差异，702px只差1级，之后同状态repeat exact；未确定根因，不能把状态检查通过写成整图exact或旧4项HDR失败已解。两图当前静态实看/浏览器滑块通过，本轮没有新正常速度录像。页面artifacts/native-water-atmosphere-20261129/index.html，证据workbench/reports/native-water-atmosphere-20261129/。
+
+
+## 原版水纹理 mip 与 GPU 取证（2026-11-29）
+
+- Water 的 11 张色彩/遮罩 PNG 原无 mip，已恢复源 BC1 每张 11 层共 121 层、7,691,112 字节；源压缩块逐字节保持，mip0 与原 PNG RGB 全相等。原 PNG 和六张法线保留，不调曝光/饱和度/参数，不改几何或默认后端。后续原始采样各向异性及 LOD 仍需核对。
+- 无名 Vulkan v2 严格对照通过，游仙 Vulkan v2 12项图像差异失败保持；游仙 D3D12 严格对照通过，不改默认后端。各自 CPU 652项；Vulkan候选变化与观测漂移可区分但不豁免失败，不能称修复旧漂移。首次Image DDS加载失败及运行期间脚本SHA变化也保留；后续冻结副本使用ResourceLoader加载。
+- 正式两图→无名重载/9态资源验真、反射capture24 raw/同源SH、缓存成对部署后复验通过。前置生产+capture独审887项；直接set_inside不是穿门，未验主图重复或长期性能。详见docs/WATER_SHADING_PROGRESS_20261129.md及同名evidence.json；大证据/备份在workbench/reports/water-shading-20261129，对照页artifacts/water-shading-20261129/index.html。
+- 缓存部署后的最终独审472项通过；SH仅input记录路径迁移及LF序列化改变，其余字段和限定转换后的完整字节一致，v1原始两项字节差异失败保留。对照页已实际检查地图/机位切换、25%滑块及居中，候选前后与正式截图分别说明。
+- 原GPU雨Z置1只量化其贡献，未部署固定Z/epsilon。原DebugPixel环境采样与真实GPU显著不一致，原cube mip0按模拟方向重算接近硬件，但失真原因仍未知，不据此认定Godot或原版LOD错误。portable取证工具只做CPU/退出码测试、未GPU复跑，历史v4/v6 strictfalse保留。
+- 水面偏鲜青蓝/亮度仍未解决，环境BRDF/透明受光/景深及微动态继续核对。默认实时TLV关闭，未新增正常速度视频，未达到100%或美术验收。核心Git排除原始资产和大分析，38个旧未跟踪uid保持。

@@ -1,0 +1,202 @@
+{
+  "schema": "water_shading_delivery_v1",
+  "date": "2026-11-29",
+  "scope": "Original color mip restoration; not blue-brightness resolution or art acceptance.",
+  "mips": {
+    "textures": 11,
+    "levels_per_texture": 11,
+    "bytes": 7691112,
+    "mip0_png_max_rgb_error": 0
+  },
+  "runs": {
+    "color-mips-wuming-v1": {
+      "exit": 1,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 52.42199999999866,
+      "errors": [
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15",
+        "ERROR: Failed to load image. Error 15"
+      ],
+      "warnings": []
+    },
+    "color-mips-wuming-v2": {
+      "exit": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 68.21899999999914,
+      "errors": [],
+      "warnings": []
+    },
+    "color-mips-youxian-v2": {
+      "exit": 1,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 46.51599999999962,
+      "errors": [],
+      "warnings": []
+    },
+    "color-mips-youxian-d3d12-v2": {
+      "exit": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 43.60900000000038,
+      "errors": [],
+      "warnings": []
+    },
+    "installed-mips-v1": {
+      "exit": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 108.17200000000048,
+      "errors": [],
+      "warnings": []
+    },
+    "mips-capture-v1": {
+      "exit": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 75.20299999999952,
+      "errors": [],
+      "warnings": []
+    },
+    "installed-mips-after-cache-v2": {
+      "exit": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "runner_error": null,
+      "seconds": 115.85899999999856,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "deployment": [
+    {
+      "path": "project/assets/environment/textures/Coral_Reef_1_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "e328ccc2a0a81317a7fca86353e85003e02e4a687a40c3c4ba21721e7ffdf8da",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Foam_1_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "202a09fdbe1cabee3c809a5938cf249172a76c857ff3a0436762f5e1cb746685",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Foam_2_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "d75c2bb07f60a5ee43b978f065fec83e919ce1b8bb3628498e47ce461ab5c604",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Foam_3_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "908c8f352c527c948baac7fa13ba1edc712c8c1bf6edae04e9bcea0d6c61ab0b",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Foam_4_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "21ae803128bdbe9fc02cd355a8ca1ef3f29929606d0823cfed13e7b2a6d783ce",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Distortion_1_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "bd2dd629f5b7a17dc0c98134984f6db150c3ca77d07f343513e1c87587c7a773",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Distortion_2_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "5c5c8e62d3e125f78948e64dab5e05ef45f2b0aaf12a6160ff03af40d75bb1a1",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Water_1_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "337888a861da7f092ede6d9a1a23db8dc89f18e87b9204cd5e0ae3e92155ea5d",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Water_2_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "8715af62b3fb2afb8f432fba24437234388d37a7a946d31981ed0fba3b71a28b",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Water_3_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "0da807778e7b2b714ac4ba1b818f32281e940cf64ed294f4bbcbe268eacbf2c9",
+      "bytes": 699192
+    },
+    {
+      "path": "project/assets/environment/textures/Water_4_Texture_native.dds",
+      "before_sha256": null,
+      "after_sha256": "9b248d010ef450783bcb58bec3990e8b4670672c5adafb88f9a8c662690c69c5",
+      "bytes": 699192
+    },
+    {
+      "path": "project/scripts/original_environment.gd",
+      "before_sha256": "93714542c5e938995a23c85720155c6ede47ef4499ffde61ddb2ded99ba61e30",
+      "after_sha256": "57a77833031c44993394d912d83304707fd64cf91c106082b96ef2ba6abc4e5c",
+      "bytes": 30839,
+      "scope": "comment only"
+    },
+    {
+      "path": "project/source_reflection_candidate/wuming-source-scene-capture.res",
+      "before_sha256": "6bb8860387d7071cefd711d7be2afd42bdf3f8f9f58896f002370f9715d9dfb6",
+      "after_sha256": "4ec93f2227f98f07f63a51c6ddecb1a389810b4e32a0a3486e0825fc48f3f1ab",
+      "bytes": 787896
+    },
+    {
+      "path": "project/sh9_candidate/wuming-source-sh9.json",
+      "before_sha256": "d2fa161204514dbb515b5d308b43bcd1aacdfca17b0809646f0cb37b4e4eecf1",
+      "after_sha256": "e7480716300eff694982dc02fae41d716e2bc94a914abe6a1c96c8e84fc5ce84",
+      "bytes": 7898
+    },
+    {
+      "path": "project/source_reflection_candidate/youxian-source-scene-capture.res",
+      "before_sha256": "b3ee18b066b971b52860c9cd3196079c369fcc593b78d48c9aad2ac85a214971",
+      "after_sha256": "cb10268b8f941008bd4e480f984a506f398902ea7e546a62d25e288bc92fbdca",
+      "bytes": 787896
+    },
+    {
+      "path": "project/sh9_candidate/youxian-source-sh9.json",
+      "before_sha256": "b2d4f4657e8ba5aaf9f1e6b93ccd9a14cf4e4465632054e04ed1aeb4baa43604",
+      "after_sha256": "e507f57cf7ef43eba387ff9d0f54526b090290e8cca37e8b2bfe84d84d72093a",
+      "bytes": 7910
+    }
+  ],
+  "evidence_root": "workbench/reports/water-shading-20261129",
+  "review": "artifacts/water-shading-20261129/index.html",
+  "validation_limits": [
+    "Youxian Vulkan candidate full-frame strict validation failed and is preserved.",
+    "Production checks call set_inside, not walking through the doorway.",
+    "Packaged native probe tools have CPU tests only; historical GPU runs used prior scripts.",
+    "Runtime technical passes do not establish native pixel equivalence or art approval."
+  ],
+  "independent_final": {
+    "path": "independent-final-v2/audit.json",
+    "sha256": "cb1af771bdc6184e5f21f919b7c24a934e83090cf92686a1d7b883f92ecd81e9",
+    "checks": 472,
+    "passed": true,
+    "preserved_initial_byte_failures": 2
+  }
+}

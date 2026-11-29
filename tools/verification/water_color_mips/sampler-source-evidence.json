@@ -1,0 +1,202 @@
+{
+  "schema": "water_color_sampler_source_evidence_v1",
+  "sources": [
+    {
+      "official_url": "https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp",
+      "version": "4.7.2-stable",
+      "local_source": "F:\\逸剑godot\\workbench\\reports\\water\\godot-dds-source\\scene_shader_forward_clustered.4.7.2.cpp",
+      "sha256": "d3cf861a3b184c42e9f7aa6bc331b9ef9267eab69701af8f8dd059de8b02a31a",
+      "excerpts": [
+        {
+          "start_line": 904,
+          "end_line": 907,
+          "text": "\t\tactions.base_varying_index = 15;\n\n\t\tactions.default_filter = ShaderLanguage::FILTER_LINEAR_MIPMAP;\n\t\tactions.default_repeat = ShaderLanguage::REPEAT_ENABLE;"
+        }
+      ]
+    },
+    {
+      "official_url": "https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/servers/rendering/renderer_rd/storage_rd/material_storage.cpp",
+      "version": "4.7.2-stable",
+      "local_source": "workbench/reports/water-shading-20261129/native-pixel-independent-review/source/godot-4.7.2-material_storage.cpp",
+      "sha256": "acdedb2ba194d64f21f1ae0ec143ac2355abb2d59495e4f0d8051037fb9d9562",
+      "excerpts": [
+        {
+          "start_line": 977,
+          "end_line": 979,
+          "text": "\t\t\tbool srgb = p_use_linear_color && p_texture_uniforms[i].use_color;\n\t\t\tRID rd_default;\n"
+        },
+        {
+          "start_line": 2660,
+          "end_line": 2667,
+          "text": "MaterialStorage::Samplers MaterialStorage::samplers_rd_allocate(float p_mipmap_bias, RSE::ViewportAnisotropicFiltering anisotropic_filtering_level) const {\n\tSamplers samplers;\n\tsamplers.mipmap_bias = p_mipmap_bias;\n\tsamplers.anisotropic_filtering_level = (int)anisotropic_filtering_level;\n\tsamplers.use_nearest_mipmap_filter = GLOBAL_GET_CACHED(bool, \"rendering/textures/default_filters/use_nearest_mipmap_filter\");\n\n\tRD::SamplerFilter mip_filter = samplers.use_nearest_mipmap_filter ? RD::SAMPLER_FILTER_NEAREST : RD::SAMPLER_FILTER_LINEAR;\n\tfloat anisotropy_max = float(1 << samplers.anisotropic_filtering_level);"
+        },
+        {
+          "start_line": 2689,
+          "end_line": 2712,
+          "text": "\t\t\t\tcase RSE::CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: {\n\t\t\t\t\tsampler_state.mag_filter = RD::SAMPLER_FILTER_LINEAR;\n\t\t\t\t\tsampler_state.min_filter = RD::SAMPLER_FILTER_LINEAR;\n\t\t\t\t\tsampler_state.mip_filter = mip_filter;\n\t\t\t\t\tsampler_state.lod_bias = samplers.mipmap_bias;\n\n\t\t\t\t} break;\n\t\t\t\tcase RSE::CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: {\n\t\t\t\t\tsampler_state.mag_filter = RD::SAMPLER_FILTER_NEAREST;\n\t\t\t\t\tsampler_state.min_filter = RD::SAMPLER_FILTER_NEAREST;\n\t\t\t\t\tsampler_state.mip_filter = mip_filter;\n\t\t\t\t\tsampler_state.lod_bias = samplers.mipmap_bias;\n\t\t\t\t\tsampler_state.use_anisotropy = true;\n\t\t\t\t\tsampler_state.anisotropy_max = anisotropy_max;\n\t\t\t\t} break;\n\t\t\t\tcase RSE::CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: {\n\t\t\t\t\tsampler_state.mag_filter = RD::SAMPLER_FILTER_LINEAR;\n\t\t\t\t\tsampler_state.min_filter = RD::SAMPLER_FILTER_LINEAR;\n\t\t\t\t\tsampler_state.mip_filter = mip_filter;\n\t\t\t\t\tsampler_state.lod_bias = samplers.mipmap_bias;\n\t\t\t\t\tsampler_state.use_anisotropy = true;\n\t\t\t\t\tsampler_state.anisotropy_max = anisotropy_max;\n\n\t\t\t\t} break;"
+        }
+      ]
+    }
+  ],
+  "project_shader_snapshot": {
+    "path": "F:\\逸剑godot\\project\\shaders\\original_water_approx.gdshader",
+    "sha256": "65e091578a39a725159f019140b724337d6d19601ec0c34d7c1756b54293022d",
+    "asset_uniforms": [
+      {
+        "line": 7,
+        "text": "uniform sampler2D waves_2_normal : hint_normal, repeat_enable;"
+      },
+      {
+        "line": 8,
+        "text": "uniform sampler2D waves_1_normal : hint_normal, repeat_enable;"
+      },
+      {
+        "line": 9,
+        "text": "uniform sampler2D water_4_normal : hint_normal, repeat_enable;"
+      },
+      {
+        "line": 10,
+        "text": "uniform sampler2D water_3_normal : hint_normal, repeat_enable;"
+      },
+      {
+        "line": 11,
+        "text": "uniform sampler2D water_2_normal : hint_normal, repeat_enable;"
+      },
+      {
+        "line": 12,
+        "text": "uniform sampler2D water_1_normal : hint_normal, repeat_enable;"
+      },
+      {
+        "line": 13,
+        "text": "uniform sampler2D coral_mask : source_color, repeat_enable;"
+      },
+      {
+        "line": 14,
+        "text": "uniform sampler2D foam_1 : source_color, repeat_enable;"
+      },
+      {
+        "line": 15,
+        "text": "uniform sampler2D foam_2 : source_color, repeat_enable;"
+      },
+      {
+        "line": 16,
+        "text": "uniform sampler2D foam_3 : source_color, repeat_enable;"
+      },
+      {
+        "line": 17,
+        "text": "uniform sampler2D foam_4 : source_color, repeat_enable;"
+      },
+      {
+        "line": 18,
+        "text": "uniform sampler2D distortion_1 : source_color, repeat_enable;"
+      },
+      {
+        "line": 19,
+        "text": "uniform sampler2D distortion_2 : source_color, repeat_enable;"
+      },
+      {
+        "line": 20,
+        "text": "uniform sampler2D water_1 : source_color, repeat_enable;"
+      },
+      {
+        "line": 21,
+        "text": "uniform sampler2D water_2 : source_color, repeat_enable;"
+      },
+      {
+        "line": 22,
+        "text": "uniform sampler2D water_3 : source_color, repeat_enable;"
+      },
+      {
+        "line": 23,
+        "text": "uniform sampler2D water_4 : source_color, repeat_enable;"
+      }
+    ]
+  },
+  "project_setting_snapshot": {
+    "path": "F:\\逸剑godot\\project\\project.godot",
+    "sha256": "2784aaa6f92b111b3ec0f0e494513a308ce80e1e29ab67fb2c6a59f6242ba092",
+    "lines": [
+      {
+        "line": 22,
+        "text": "textures/default_filters/anisotropic_filtering_level=4"
+      }
+    ]
+  },
+  "source_derived_expectation": {
+    "default_filter": "FILTER_LINEAR_MIPMAP",
+    "anisotropy_enabled": false,
+    "anisotropic_sampler_cap_if_enabled": 16,
+    "warning": "Project anisotropy level controls enabled anisotropic samplers; it does not enable them on plain default samplers."
+  },
+  "native_s0_snapshot": {
+    "report": "workbench/reports/water-shading-20261129/native-gpu-probe-v4/status.json",
+    "report_sha256": "a80914d9a64d50759caa48f6f0292f08c418a11e258b30a7279755f6b8381709",
+    "event_id": 18651,
+    "reflection_binding": {
+      "index": 0,
+      "name": "sampler0",
+      "slot": 0,
+      "set": 0
+    },
+    "sampler": {
+      "addressU": 0,
+      "addressV": 0,
+      "addressW": 0,
+      "borderColorType": 1,
+      "borderColorValue": {
+        "floatValue": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "intValue": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uintValue": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chromaFilter": 0,
+      "compareFunction": 0,
+      "creationTimeConstant": false,
+      "filter": {
+        "filter": 0,
+        "magnify": 4,
+        "minify": 4,
+        "mip": 4
+      },
+      "forceExplicitReconstruction": false,
+      "maxAnisotropy": 8.0,
+      "maxLOD": 3.4028234663852886e+38,
+      "minLOD": 0.0,
+      "mipBias": 0.0,
+      "object": "ResourceId::610",
+      "seamlessCubemaps": true,
+      "srgbBorder": false,
+      "swizzle": {
+        "alpha": 3,
+        "blue": 2,
+        "green": 1,
+        "red": 0
+      },
+      "type": 2,
+      "unnormalized": false,
+      "xChromaOffset": 0,
+      "yChromaOffset": 0,
+      "ycbcrModel": 0,
+      "ycbcrRange": 0,
+      "ycbcrSampler": "ResourceId::0"
+    },
+    "interpretation": "wrap U/V/W; anisotropic min/mag/mip, maximum 8; mip bias 0",
+    "report_caveat": "Collection completed but full-image strict replacement validation failed elsewhere; binding metadata is not a visual pass."
+  },
+  "scope": "Source-derived Godot expectation only; no current Godot runtime sampler was captured by this audit.",
+  "candidate_scope": "Only eleven texture resources; keep current non-anisotropic shader declarations unchanged."
+}

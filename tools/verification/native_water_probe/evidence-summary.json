@@ -1,0 +1,182 @@
+{
+  "schema": "native_water_historical_evidence_summary_v1",
+  "scope": "Historical original-engine GPU evidence; this portable package has only CPU validation.",
+  "source_sha256": {
+    "gpu-probe-v4": "c6cb2dddb51a8d78ae7b22e682f68a15f2fe5945c8947712855d43ae7df14218",
+    "gpu-light-v6": "5c6f20a9d222b6c6982ce020aac7795bea16e7f50bf9a546a09f0fa66e60252d"
+  },
+  "v4": {
+    "strict_validation_passed": false,
+    "strict_validation_failures": [
+      "identity-control: repeat mismatch",
+      "rain-z-one: restore mismatch",
+      "rain-rg: repeat mismatch",
+      "world-normal: repeat mismatch"
+    ],
+    "water_proxy_pixels": 415272,
+    "candidate_changed_rgb_pixels": 216546,
+    "rain_z_one_relative_percent": {
+      "count": 415272,
+      "mean": 0.17765128545094352,
+      "rms": 0.5409980917176551,
+      "quantiles": {
+        "0": 0.0,
+        "0.5": 0.040584415197372437,
+        "0.9": 0.5105762481689453,
+        "0.95": 0.9101941585540771,
+        "0.99": 1.9883041381835938,
+        "0.999": 6.337060850143405,
+        "1": 18.860015869140625
+      }
+    },
+    "strict_failure_union": {
+      "pixels": 11,
+      "bbox": [
+        1466,
+        3,
+        2551,
+        1076
+      ],
+      "inside_independent_proxy": 0
+    },
+    "rain_z_quantization": [
+      {
+        "xy": [
+          30,
+          440
+        ],
+        "gpu_rgba16f_probe": 0.99658203125,
+        "simulator_float32_z": 0.9968223571777344,
+        "simulator_round_nearest_binary16": 0.99658203125,
+        "round_nearest_equals_probe": true,
+        "simulator_minus_probe": 0.000240325927734375,
+        "difference_in_probe_half_ulp": 0.4921875,
+        "limit": "Small quantization/rounding difference is possible; this does not prove actual full-precision GPU z equals simulator or establish a portable truncation rule."
+      },
+      {
+        "xy": [
+          100,
+          660
+        ],
+        "gpu_rgba16f_probe": 0.99658203125,
+        "simulator_float32_z": 0.9968223571777344,
+        "simulator_round_nearest_binary16": 0.99658203125,
+        "round_nearest_equals_probe": true,
+        "simulator_minus_probe": 0.000240325927734375,
+        "difference_in_probe_half_ulp": 0.4921875,
+        "limit": "Small quantization/rounding difference is possible; this does not prove actual full-precision GPU z equals simulator or establish a portable truncation rule."
+      },
+      {
+        "xy": [
+          200,
+          620
+        ],
+        "gpu_rgba16f_probe": 0.99658203125,
+        "simulator_float32_z": 0.9968223571777344,
+        "simulator_round_nearest_binary16": 0.99658203125,
+        "round_nearest_equals_probe": true,
+        "simulator_minus_probe": 0.000240325927734375,
+        "difference_in_probe_half_ulp": 0.4921875,
+        "limit": "Small quantization/rounding difference is possible; this does not prove actual full-precision GPU z equals simulator or establish a portable truncation rule."
+      }
+    ]
+  },
+  "v6": {
+    "strict_validation_passed": false,
+    "strict_validation_failures": [
+      "Unmodified GPU target did not stabilize in preflight",
+      "native-water-surface-alpha: repeat mismatch",
+      "native-water-lit-before-fog: repeat mismatch"
+    ],
+    "failed_control_pixels": [
+      {
+        "name": "native-water-surface-alpha",
+        "pixels": 2,
+        "inside_water_proxy": 0
+      },
+      {
+        "name": "native-water-lit-before-fog",
+        "pixels": 10,
+        "inside_water_proxy": 0
+      }
+    ],
+    "cube_sampling_crosscheck": [
+      {
+        "xy": [
+          100,
+          660
+        ],
+        "nearest_native_integer_mip_to_gpu": 0,
+        "mip0_max_absolute_rgb_delta": 0.0035585190941818112,
+        "native_mip0_tinted": [
+          7.314812313425285,
+          5.778335350328976,
+          5.077777269094182
+        ],
+        "gpu_environment": [
+          7.3125,
+          5.77734375,
+          5.07421875
+        ],
+        "simulated_environment": [
+          1.1655892133712769,
+          1.222199559211731,
+          1.4800227880477905
+        ]
+      },
+      {
+        "xy": [
+          30,
+          440
+        ],
+        "nearest_native_integer_mip_to_gpu": 0,
+        "mip0_max_absolute_rgb_delta": 0.0004103578462180124,
+        "native_mip0_tinted": [
+          0.6437094690075834,
+          0.9999158765705851,
+          2.082441607846218
+        ],
+        "gpu_environment": [
+          0.6435546875,
+          0.99951171875,
+          2.08203125
+        ],
+        "simulated_environment": [
+          1.1591250896453857,
+          1.193081259727478,
+          1.453972339630127
+        ]
+      },
+      {
+        "xy": [
+          200,
+          620
+        ],
+        "nearest_native_integer_mip_to_gpu": 0,
+        "mip0_max_absolute_rgb_delta": 0.00033893640510773704,
+        "native_mip0_tinted": [
+          0.7186006551551077,
+          0.663548544317162,
+          0.8467504524101572
+        ],
+        "gpu_environment": [
+          0.71826171875,
+          0.66357421875,
+          0.8466796875
+        ],
+        "simulated_environment": [
+          1.1282234191894531,
+          1.2306175231933594,
+          1.5530905723571777
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Full-frame strict failures remain failures regardless of their locations.",
+    "Three stable probe pixels do not prove unchanged-shader hardware register values or whole-frame equivalence.",
+    "Native GPU versus simulated trace discrepancy is not evidence of a Godot formula error.",
+    "Native mip0 CPU values use simulated direction and are not a fitted visual correction.",
+    "No production fix or visual acceptance is asserted."
+  ]
+}
