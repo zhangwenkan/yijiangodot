@@ -155,3 +155,15 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - 无名组合651/651过；游仙638/651，11组repeat每组3–28像素max1，旧态也变，固定水ROI相同，另2为派生失败。guarded候选两图等价图exact，但游仙v1 480.578秒timeout，v2有2repeat失败；全保留，不称长期稳定。天空float32验证支持遗漏修正，不是原UE GPU逐像素证据。
 - 实看后水仍偏鲜青蓝，游仙远海仍较深。完整美术还原未完成，不按参数覆盖虚报百分比。默认实时TLV继续关闭。下一步核对原运行时反射内容/捕获时刻、远海层次与动态相位；不统一降亮/去饱和、删水层或删灯。无名旧water-center被遮挡无效，不可用来证明水不敏感。
 - 本轮入口artifacts/sky-fog-restoration-20261129/index.html；证据workbench/reports/sky-fog-restoration-20261129/evidence/，旧生产备份同级deployment/。页面两图/机位/滑块已实测，原版单独未锁相展示。没有新运动录像，不拿旧视频充本轮。详见docs/SKY_FOG_RESTORATION_20261129.md；核心工具tools/verification/sky_fog/，原38个未跟踪uid保持。
+
+## Water/Ocean 原生大气路径与接入（2026-11-29）
+
+- 原版游仙村RDC帧1987确认Ocean九个颜色draw完整匹配VS37513/PS86222；Water颜色18651通过与折射18916共用Material/Factory/属性buffer及八张纹理定位，颜色VS/PS的cooked offset未知。两family有效旧AtmosphericFog 547条指令归一化逐行一致。无名岛运行permutation仍是相同材质依据的推断，不称已原生抓帧证明；资料仍为cooked/DXBC/shipping/运行证据，不称原开发源码。
+- 新路径在WPO后使用径向射线与原translated origin0，以旧A替换水材质顶点HeightFog；不叠加两份雾。保留HeightFog fallback与原水层/几何。renderer只在enable_atmosphere时最后安装新owner，shutdown在house状态/信号变更前预检所有权；后续owner必须先撤销。原cube固定方向比较整体内容已接近，不能因近岸蓝亮就统一降曝光、去蓝或删灯/删水层。
+- 源码链支持当前Godot4.7.2 ed1daf0bf主/capture显式Practical、physical=false、AE=false、multiplier1→E1；guard拒绝超出此共享E政策。室内sun30→3以scale1→.1同步，退出恢复。capture临时禁用顶点日轮但保留散射EMISSION，完整恢复shader/uniform/process；改捕获输入后cube与同源SH9须成对更新。
+- v2分层候选无名98.594秒exit0，28捕获严格重复/禁用/恢复通过；游仙55.437秒exit1，28捕获有4组repeat失败：默认Ocean/Both各3px maxHDR.012939453125，附近baseline9px .006591796875、Ocean5px .00048828125。保守水ROI差异0，但无GPU material-ID，不扩大成全水面稳定或把陆地观感当归属证据；旧失败/阈值保留，不认定全部同根因。
+- staged生产接入114.093秒exit0clean，两图实际set_inside、6主view UBO E1、室内重装、sun1→.1→1、E异常fallback、owner冲突原子拒绝及完整恢复通过。两图各2次6面capture，共24 raw faces，12对raw SHA一致，日轮覆写2材质/次、恢复通过；不称`.res`序列化全字节相同。原staged部分policy日志因Dictionary引用清理变空，材质E/sun及GPU UBO保留；正式checker改deep-copy，原报告不回写。
+- 暂存副本实跑和正式生产复验分开保存；直接set_inside不等于穿门/屋内构图，冻结捕获不等于原版像素一致。生产部署/成对缓存/正式checker/默认重载/Git实际结果：已备份部署11文件，cube/SH9成对更新；checker62.156秒、default119.032秒、edges113.984秒均exit0clean。默认无名→游仙→无名15状态/室内shutdown过，边界4案例过。四份运行源码SHA与暂存一致，小型复验工具在tools/verification/water_atmosphere/；具体Git提交号按历史核对。详细事实与留项见`docs/NATIVE_WATER_ATMOSPHERE_20261129.md`，大型本地证据不进核心Git。
+- 近岸鲜青蓝与亮度、反射乘色/BRDF/预滤波/透明受光及完整实时TLV仍待核对，默认TLV关闭；原运行show flags、GPU LUT内容及无名原生分支等缺口保留。美术尽可能100%是目标，尚未完成或验收，不按参数/测试覆盖推算进度百分比。
+
+- 正式default另有游仙首次室外恢复781px max6/255差异，702px只差1级，之后同状态repeat exact；未确定根因，不能把状态检查通过写成整图exact或旧4项HDR失败已解。两图当前静态实看/浏览器滑块通过，本轮没有新正常速度录像。页面artifacts/native-water-atmosphere-20261129/index.html，证据workbench/reports/native-water-atmosphere-20261129/。

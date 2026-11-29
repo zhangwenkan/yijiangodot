@@ -12,6 +12,7 @@ var sh: Node
 var transparent_sky: Node
 var reflection: Node
 var height_fog: Node
+var vertex_atmosphere: Node
 var local_lights: RefCounted
 var local_cones: RefCounted
 var character: RefCounted
@@ -132,6 +133,23 @@ func setup(scene: Node, enable_distortion := false, enable_atmosphere := false) 
 	separate_translucency = load("res://source_separate_translucency/separate_adapter.gd").new()
 	add_child(separate_translucency)
 	report["separate_translucency"] = separate_translucency.install(scene)
+	if enable_atmosphere:
+		# Last water-shader owner: transparent sky and all earlier adapters are installed.
+		vertex_atmosphere=load(get_script().resource_path.get_base_dir().path_join("../source_vertex_atmosphere_candidate/source_vertex_atmosphere_adapter.gd")).new()
+		vertex_atmosphere.restore_on_exit_tree=false
+		add_child(vertex_atmosphere)
+		var water_targets := _vertex_atmosphere_targets(scene.world,scene.slug)
+		if water_targets.has("error"):
+			report["vertex_atmosphere"]=water_targets
+		else:
+			report["vertex_atmosphere"]=vertex_atmosphere.install(water_targets.materials,
+				"res://source_atmosphere_candidate/"+scene.slug+"-atmosphere.json",
+				{"camera":scene.camera,"source_map":scene.slug,"native_evidence":"youxian-frame1987-v4-water-ocean"})
+		if report.vertex_atmosphere.has("error"):
+			# No partial shader mutations are committed on install failure. Retain HeightFog.
+			report["vertex_atmosphere_fallback"]=str(report.vertex_atmosphere.error)
+		else:
+			report["vertex_atmosphere_enabled"]=vertex_atmosphere.set_enabled(true,true)
 	scene.house_driver.house_state_changed.connect(_on_house_state)
 	_on_house_state(scene.house_driver.is_in_house)
 	report.status = "installed"
@@ -197,6 +215,8 @@ static func resolve_source_vignette(volumes: Variant) -> Dictionary:
 	return result
 
 func _on_house_state(inside: bool) -> void:
+	if is_instance_valid(vertex_atmosphere) and not vertex_atmosphere.report.is_empty():
+		report["vertex_atmosphere_sun"]=vertex_atmosphere.set_source_sun_intensity(3.0 if inside else vertex_atmosphere.source_sun_intensity())
 	film.set_source_indoor(inside)
 	bloom.set_source_indoor(inside)
 	if character != null and character.material != null:
@@ -224,12 +244,21 @@ func _find_lightfunction_material(node: Node) -> ShaderMaterial:
 
 func shutdown() -> Dictionary:
 	if _saved.is_empty(): return {"status":"already_stopped"}
+	# A later water owner must unwind before even house state/signals change.
+	if is_instance_valid(vertex_atmosphere):
+		var owner_errors: Array=vertex_atmosphere._owner_errors(true)
+		if not owner_errors.is_empty(): return {"status":"restore_blocked","vertex_atmosphere":{"restored":0,"errors":owner_errors}}
 	# Flush the house's cached exterior state before restoring the renderer baseline.
 	if is_instance_valid(_scene) and is_instance_valid(_scene.house_driver):
 		_scene.house_driver.reset_outdoors()
 		if _scene.house_driver.house_state_changed.is_connected(_on_house_state):
 			_scene.house_driver.house_state_changed.disconnect(_on_house_state)
 	var restored := {"status":"restored"}
+	if is_instance_valid(vertex_atmosphere):
+		restored["vertex_atmosphere"]=vertex_atmosphere.restore()
+		if not restored.vertex_atmosphere.errors.is_empty():
+			restored.status="restore_blocked"
+			return restored
 	if is_instance_valid(separate_translucency): restored["separate_translucency"] = separate_translucency.restore()
 	if is_instance_valid(depth_of_field): restored["depth_of_field"] = depth_of_field.restore()
 	if is_instance_valid(atmosphere): restored["atmosphere"] = atmosphere.restore()
@@ -266,6 +295,7 @@ func shutdown() -> Dictionary:
 	distortion = null
 	bloom = null
 	film = null
+	vertex_atmosphere = null
 	separate_translucency = null
 	reflection = null
 	transparent_sky = null
@@ -277,6 +307,36 @@ func shutdown() -> Dictionary:
 	leaf = null
 	_saved.clear()
 	return restored
+
+func _vertex_atmosphere_targets(world: Node, slug: String) -> Dictionary:
+	if slug not in ["wuming","youxian"]: return {"error":"Unaudited source map"}
+	var source_shaders := {
+		"res://shaders/original_water_approx.gdshader":"65e091578a39a725159f019140b724337d6d19601ec0c34d7c1756b54293022d",
+		"res://shaders/original_ocean_approx.gdshader":"27dd125524621e579362826abda384a8383abe6c3820920497079fcafb49170b"}
+	for path in source_shaders:
+		if FileAccess.get_sha256(path)!=source_shaders[path]: return {"error":"Recovered water shader changed; review vertex-atmosphere policy"}
+	var materials: Array=[]
+	var seen: Dictionary={}
+	var counts := {"Water":0,"Ocean":0}
+	for draw in world.find_children("*","MeshInstance3D",true,false):
+		if draw.mesh==null: continue
+		var families: Dictionary={}
+		for surface in draw.mesh.get_surface_count():
+			var material: Material=draw.material_override if draw.material_override!=null else draw.get_active_material(surface)
+			if not material is ShaderMaterial or material.shader==null: continue
+			var code: String=material.shader.code
+			var family := ""
+			if code.begins_with("// Water_Material math recovered from original DXBC"): family="Water"
+			if code.begins_with("// Material expressions recovered from original M_Ocean DXBC"): family="Ocean"
+			if family.is_empty(): continue
+			families[family]=true
+			if not seen.has(material.get_instance_id()):
+				seen[material.get_instance_id()]=true
+				materials.append(material)
+		for family in families: counts[family]+=1
+	if counts.Water!=1 or counts.Ocean!=(81 if slug=="wuming" else 14):
+		return {"error":"Water draw inventory differs from audited source maps","counts":counts}
+	return {"materials":materials,"counts":counts}
 
 func _exit_tree() -> void:
 	shutdown()

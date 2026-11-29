@@ -12,7 +12,9 @@ var _source_paths: Array[String]=[
     "res://sh9_candidate/source_sh9_adapter.gd",
     "res://source_transparent_sky_candidate/source_transparent_sky_adapter.gd",
     "res://sky_capture_candidate/capture_source_sky.gd",
-    "res://native_film_candidate/original_native_film.gd"
+    "res://native_film_candidate/original_native_film.gd",
+    "res://source_vertex_atmosphere_candidate/source_vertex_atmosphere_adapter.gd",
+    "res://source_vertex_atmosphere_candidate/source_vertex_atmosphere.gdshaderinc"
 ]
 
 func _initialize() -> void:

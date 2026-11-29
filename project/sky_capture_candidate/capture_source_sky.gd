@@ -3,8 +3,8 @@ extends Node
 ## Add as a sibling of worlds.gd, then await capture(scene_root, world, environment, out_dir).
 ## Temporarily changes shared material parameters/shaders and restores all of them.
 
-const READER = preload("source_sky_hdr_readback.gd")
-const DIFFUSE_SKY = preload("source_scene_diffuse_sky.gdshader")
+const READER = preload("res://sky_capture_candidate/source_sky_hdr_readback.gd")
+const DIFFUSE_SKY = preload("res://sky_capture_candidate/source_scene_diffuse_sky.gdshader")
 const FACE_NAMES := ["px","nx","py","ny","pz","nz"]
 const DIRECTIONS := [Vector3.RIGHT,Vector3.LEFT,Vector3.UP,Vector3.DOWN,Vector3.BACK,Vector3.FORWARD]
 # Exact Godot 4.7.2 renderer_scene_cull.cpp reflection-probe camera orientations.
@@ -37,7 +37,7 @@ func capture(scene_root: Node, world: Node3D, source_environment: Environment, o
 		"resolution":resolution,"near_m":20.0,"face_order":FACE_NAMES,"lower_hemisphere":"black, direction.y < 0",
 		"input_format":"RGBA16F scene-linear before postprocessing", "disabled":[],"roughness_overrides":0,
 		"roughness_unhandled":[],"captures":[],"sky_feedback_overrides":0,
-		"sh9_feedback_overrides":0,"sh9_emission_feedback_overrides":0,"sh9_feedback_disable_errors":[],
+		"vertex_atmosphere_capture_overrides":0,"vertex_atmosphere_capture_errors":[],"sh9_feedback_overrides":0,"sh9_emission_feedback_overrides":0,"sh9_feedback_disable_errors":[],
 		"time_policy":"Scene processing and shader TIME frozen for all six faces",
 		"orientation":"Godot probe directions/up; normal viewport readback flipped vertically once",
 		"limits":["Godot sky convolution is not UE third-order SH.","Existing cross-engine materials, fog and direct lights remain capture inputs.",
@@ -53,6 +53,10 @@ func capture(scene_root: Node, world: Node3D, source_environment: Environment, o
 	report["time_scale_during_capture"] = Engine.time_scale
 	_time_frozen = true
 	_scan_scene(scene_root)
+	if not report.vertex_atmosphere_capture_errors.is_empty():
+		_cleanup()
+		_busy=false
+		return {"error":"Unsupported vertex-atmosphere capture policy","report":report}
 	var capture_environment: Environment = source_environment.duplicate()
 	capture_environment.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
 	capture_environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
@@ -287,6 +291,16 @@ func _bind_material(material: Material) -> void:
 		material.set_shader_parameter("source_sh9_enabled",false)
 		if material.get_shader_parameter("source_sh9_enabled") != false:
 			report.sh9_feedback_disable_errors.append(original.resource_path)
+	if parameters.has("source_vatm_enabled") and bool(parameters.source_vatm_enabled):
+		# Reflection captures disable the source sun disk in both full-screen and
+		# translucent vertex atmosphere. Preserve scattering and its EMISSION term.
+		var settings: Variant=parameters.get("source_vatm_atmo_settings2")
+		if not settings is Vector4 or parameters.get("source_vatm_emissive_normalization")!=1.0:
+			report.vertex_atmosphere_capture_errors.append("Expected audited vertex-atmosphere settings and E=1")
+		else:
+			settings.w=1.0
+			material.set_shader_parameter("source_vatm_atmo_settings2",settings)
+			report.vertex_atmosphere_capture_overrides+=1
 	report.roughness_overrides += 1
 	report.sky_feedback_overrides += 1
 

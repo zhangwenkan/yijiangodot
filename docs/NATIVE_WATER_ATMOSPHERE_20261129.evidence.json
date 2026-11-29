@@ -1,0 +1,435 @@
+{
+  "schema": "native_water_delivery_supplement_v1",
+  "date": "2026-11-29",
+  "native_manifest_sha256": "8af9e3cd3098dd58379c135fa3116272e44217a242be23fde6a5367a75fd4c53",
+  "stage_run": {
+    "exit": 0,
+    "timed_out": false,
+    "interrupted": false,
+    "runner_error": null,
+    "seconds": 114.09299999999985,
+    "errors": [],
+    "warnings": []
+  },
+  "stage_passed": true,
+  "stage_failures": [],
+  "stage_source_hashes": {
+    "adapter": "b67119bcf38341972132a56f9e46af3cce69ed293900260fa8c06c88b3b5ed37",
+    "renderer": "9e69c3bf023afd9c01072dabc04bcc622e5e038f341749efa9c18a014c1e4662",
+    "verifier": "0cca88e86504c85e065e29aecc30d1b4ca0b5c390291adc5e3319b5181e7df4d"
+  },
+  "maps": [
+    {
+      "map": "wuming",
+      "inventory": {
+        "Ocean": 81,
+        "Water": 1
+      },
+      "main_view_readbacks": [
+        {
+          "gpu_emissive_normalization": 1.0,
+          "label": "outdoor",
+          "readback": true
+        },
+        {
+          "gpu_emissive_normalization": 1.0,
+          "label": "indoor",
+          "readback": true
+        },
+        {
+          "gpu_emissive_normalization": 1.0,
+          "label": "exit",
+          "readback": true
+        }
+      ],
+      "raw_repeat": {
+        "nx": {
+          "first": "2b571b93dba9e4f6fe2cdd442f959a407e6b6e29682b27adac52a1d6a7570563",
+          "same": true,
+          "second": "2b571b93dba9e4f6fe2cdd442f959a407e6b6e29682b27adac52a1d6a7570563"
+        },
+        "ny": {
+          "first": "eed0be336510bab7c011ee733890d538b766ec708772fe689d427b3d89b48574",
+          "same": true,
+          "second": "eed0be336510bab7c011ee733890d538b766ec708772fe689d427b3d89b48574"
+        },
+        "nz": {
+          "first": "d265a454cbb93a0b04bd62ef2da1eaa636c9289c2c07f924f6e82ed2c72b42fe",
+          "same": true,
+          "second": "d265a454cbb93a0b04bd62ef2da1eaa636c9289c2c07f924f6e82ed2c72b42fe"
+        },
+        "px": {
+          "first": "0e699909fcc58ca8660904b0fad7aa5e3bf36138d1d6cab314adff8a067fdae9",
+          "same": true,
+          "second": "0e699909fcc58ca8660904b0fad7aa5e3bf36138d1d6cab314adff8a067fdae9"
+        },
+        "py": {
+          "first": "da0678b0488d955a82cfcae67370504ced656494a0651c47dd2e0ef4fbca4dba",
+          "same": true,
+          "second": "da0678b0488d955a82cfcae67370504ced656494a0651c47dd2e0ef4fbca4dba"
+        },
+        "pz": {
+          "first": "22ba6bd3b3156bd2a0f7f4d7776f0e199556e2d4250547c009a3bedcdfb4237f",
+          "same": true,
+          "second": "22ba6bd3b3156bd2a0f7f4d7776f0e199556e2d4250547c009a3bedcdfb4237f"
+        }
+      },
+      "capture_checks": [
+        {
+          "status": "captured",
+          "error": "",
+          "restored_scene_state": true,
+          "restoration": {
+            "entries": 555,
+            "errors": []
+          },
+          "vertex_atmosphere_capture_overrides": 2,
+          "vertex_atmosphere_capture_errors": [],
+          "time_scale_restored": true
+        },
+        {
+          "status": "captured",
+          "error": "",
+          "restored_scene_state": true,
+          "restoration": {
+            "entries": 555,
+            "errors": []
+          },
+          "vertex_atmosphere_capture_overrides": 2,
+          "vertex_atmosphere_capture_errors": [],
+          "time_scale_restored": true
+        }
+      ],
+      "indoor_restore": {
+        "errors": [],
+        "restored": 2
+      },
+      "owner_conflict": {
+        "errors": [
+          "later shader owner must restore first"
+        ],
+        "restored": 0
+      },
+      "renderer_conflict": {
+        "status": "restore_blocked",
+        "vertex_atmosphere": {
+          "errors": [
+            "later shader owner must restore first"
+          ],
+          "restored": 0
+        }
+      },
+      "shutdown": {
+        "ambient": {
+          "restored": 74
+        },
+        "atmosphere": {
+          "restored": true
+        },
+        "birds": {
+          "restored": 0
+        },
+        "depth_of_field": {
+          "restored_attributes": true,
+          "restored_compositor": true
+        },
+        "height_fog": {
+          "restored": 437
+        },
+        "leaf": {
+          "errors": [],
+          "restored_emitters": 0
+        },
+        "local_cones": {
+          "errors": [],
+          "restored_materials": 298
+        },
+        "reflection": {
+          "errors": [],
+          "restored_probes": 1,
+          "status": "restored"
+        },
+        "separate_translucency": {
+          "source_instance_visibility_restored": 2,
+          "source_layers_modified": false
+        },
+        "sh": {
+          "errors": [],
+          "restored_materials": 296
+        },
+        "status": "restored",
+        "transparent_sky": {
+          "errors": [],
+          "restored_materials": 27
+        },
+        "vertex_atmosphere": {
+          "errors": [],
+          "restored": 2
+        }
+      }
+    },
+    {
+      "map": "youxian",
+      "inventory": {
+        "Ocean": 14,
+        "Water": 1
+      },
+      "main_view_readbacks": [
+        {
+          "gpu_emissive_normalization": 1.0,
+          "label": "outdoor",
+          "readback": true
+        },
+        {
+          "gpu_emissive_normalization": 1.0,
+          "label": "indoor",
+          "readback": true
+        },
+        {
+          "gpu_emissive_normalization": 1.0,
+          "label": "exit",
+          "readback": true
+        }
+      ],
+      "raw_repeat": {
+        "nx": {
+          "first": "97dc6efa088ff12de63a215ad11ca02c18b8994781010500baf0f77aec19473d",
+          "same": true,
+          "second": "97dc6efa088ff12de63a215ad11ca02c18b8994781010500baf0f77aec19473d"
+        },
+        "ny": {
+          "first": "eed0be336510bab7c011ee733890d538b766ec708772fe689d427b3d89b48574",
+          "same": true,
+          "second": "eed0be336510bab7c011ee733890d538b766ec708772fe689d427b3d89b48574"
+        },
+        "nz": {
+          "first": "1630db2822430c12da96188993cb65bb38bcfe7ec5a2ffca0b62167bca4513fe",
+          "same": true,
+          "second": "1630db2822430c12da96188993cb65bb38bcfe7ec5a2ffca0b62167bca4513fe"
+        },
+        "px": {
+          "first": "b1ff5325f272afaae3d57f602b3d86da41170c6937ee13aa0bfa531bb38c67cb",
+          "same": true,
+          "second": "b1ff5325f272afaae3d57f602b3d86da41170c6937ee13aa0bfa531bb38c67cb"
+        },
+        "py": {
+          "first": "e3a6641d767d365e38d647f2f1c3def5bcf77b684c5a1d54395bed16faa2cb05",
+          "same": true,
+          "second": "e3a6641d767d365e38d647f2f1c3def5bcf77b684c5a1d54395bed16faa2cb05"
+        },
+        "pz": {
+          "first": "6d665732b54620a5ff02c78a89c5f957af5ffe82d4a459ad7ff02d3cdb2c1016",
+          "same": true,
+          "second": "6d665732b54620a5ff02c78a89c5f957af5ffe82d4a459ad7ff02d3cdb2c1016"
+        }
+      },
+      "capture_checks": [
+        {
+          "status": "captured",
+          "error": "",
+          "restored_scene_state": true,
+          "restoration": {
+            "entries": 332,
+            "errors": []
+          },
+          "vertex_atmosphere_capture_overrides": 2,
+          "vertex_atmosphere_capture_errors": [],
+          "time_scale_restored": true
+        },
+        {
+          "status": "captured",
+          "error": "",
+          "restored_scene_state": true,
+          "restoration": {
+            "entries": 332,
+            "errors": []
+          },
+          "vertex_atmosphere_capture_overrides": 2,
+          "vertex_atmosphere_capture_errors": [],
+          "time_scale_restored": true
+        }
+      ],
+      "indoor_restore": {
+        "errors": [],
+        "restored": 2
+      },
+      "owner_conflict": {
+        "errors": [
+          "later shader owner must restore first"
+        ],
+        "restored": 0
+      },
+      "renderer_conflict": {
+        "status": "restore_blocked",
+        "vertex_atmosphere": {
+          "errors": [
+            "later shader owner must restore first"
+          ],
+          "restored": 0
+        }
+      },
+      "shutdown": {
+        "ambient": {
+          "restored": 77
+        },
+        "atmosphere": {
+          "restored": true
+        },
+        "birds": {
+          "restored": 20
+        },
+        "depth_of_field": {
+          "restored_attributes": true,
+          "restored_compositor": true
+        },
+        "height_fog": {
+          "restored": 304
+        },
+        "leaf": {
+          "errors": [],
+          "restored_emitters": 1
+        },
+        "local_cones": {
+          "errors": [],
+          "restored_materials": 275
+        },
+        "reflection": {
+          "errors": [],
+          "restored_probes": 1,
+          "status": "restored"
+        },
+        "separate_translucency": {
+          "source_instance_visibility_restored": 1,
+          "source_layers_modified": false
+        },
+        "sh": {
+          "errors": [],
+          "restored_materials": 273
+        },
+        "status": "restored",
+        "transparent_sky": {
+          "errors": [],
+          "restored_materials": 2
+        },
+        "vertex_atmosphere": {
+          "errors": [],
+          "restored": 2
+        }
+      }
+    }
+  ],
+  "v2": {
+    "wuming": {
+      "run": {
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 98.59400000000005,
+        "errors": [],
+        "warnings": []
+      },
+      "passed": true,
+      "failures": [],
+      "captures": 28,
+      "sources_equal": true,
+      "controller_restored": true,
+      "full_shutdown_status": "restored"
+    },
+    "youxian": {
+      "run": {
+        "exit": 1,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 55.4369999999999,
+        "errors": [],
+        "warnings": []
+      },
+      "passed": false,
+      "failures": [
+        "harbor-default: 03-ocean-only HDR repeat differs",
+        "harbor-default: 04-both HDR repeat differs",
+        "harbor-route-nearby: baseline HDR repeat differs",
+        "harbor-route-nearby: 03-ocean-only HDR repeat differs"
+      ],
+      "captures": 28,
+      "sources_equal": true,
+      "controller_restored": true,
+      "full_shutdown_status": "restored"
+    }
+  },
+  "limits": [
+    "Stage passes are not deployed production verification",
+    "house.set_inside is not walking through a door",
+    "staged old policy Dictionary references can be cleared on restore",
+    "capture camera E is policy checked, not each face UBO readback",
+    "raw/EXR repeat equality does not imply .res serialized-file identity",
+    "user art acceptance not claimed"
+  ],
+  "pending": {
+    "production_deployment": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "paired_capture_sh": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "production_checker": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "default_regression": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "git": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document."
+  },
+  "local_evidence": [
+    {
+      "path": "native-delivery-draft/README.zh-CN.md",
+      "bytes": 5857,
+      "sha256": "06c933232d957647892e2cf87a5728bfbc323e69d7d3cc075a272c9bfcf11fb3"
+    },
+    {
+      "path": "native-delivery-draft/evidence-manifest.json",
+      "bytes": 15591,
+      "sha256": "8af9e3cd3098dd58379c135fa3116272e44217a242be23fde6a5367a75fd4c53"
+    },
+    {
+      "path": "production-stage-run-v1/data/report.json",
+      "bytes": 1159460,
+      "sha256": "a0e94668fb97ceb6c40602d6617ea704b6f5b1940440820077ea8f6091112dd3"
+    },
+    {
+      "path": "production-stage-run-v1/run-result.json",
+      "bytes": 160,
+      "sha256": "c42496554cec386b3ed15275775df8b974b6270ab3cb3e714f26e752e4f2fb5f"
+    },
+    {
+      "path": "vertex-atmosphere-wuming-v2/data/vertex-atmosphere-report.json",
+      "bytes": 7522067,
+      "sha256": "85ce6f3c8720e0fa1154b52b804ebdb84dde5cf78e71b58e94767dd31bd43d21"
+    },
+    {
+      "path": "vertex-atmosphere-youxian-v2/data/vertex-atmosphere-report.json",
+      "bytes": 7496516,
+      "sha256": "8d2f81889ec87972eae0c161939197e4093f69addc6df3a274224c1ca4c44864"
+    },
+    {
+      "path": "far-water-audit/gpu-v2-independent/README.md",
+      "bytes": 6752,
+      "sha256": "f1c747f370d2ecf373206d009c9c54946291eb86a186de2406ea871e1ade2019"
+    },
+    {
+      "path": "far-water-audit/gpu-v2-independent/youxian-independent-audit.json",
+      "bytes": 240372,
+      "sha256": "e41b1a6aede41ffc231327ef7fc10efe315b014601cca87e9f5c7efc2a990bb3"
+    },
+    {
+      "path": "far-water-audit/gpu-v2-independent/wuming-independent-audit.json",
+      "bytes": 209756,
+      "sha256": "3e69e0e55db2f857454a812cab997b67a1765a5b6e3601919426882bf24502d1"
+    },
+    {
+      "path": "runtime-sky-audit/exposure-policy-evidence.json",
+      "bytes": 16941,
+      "sha256": "d3154cd9d40282df0b80bc7a72f27648b98a64cb6c592884124e0f956d4a19a4"
+    }
+  ],
+  "native_manifest_path": "workbench/reports/native-water-atmosphere-20261129/native-delivery-draft/evidence-manifest.json",
+  "published_native_summary": {
+    "path": "docs/NATIVE_WATER_ATMOSPHERE_20261129.native-evidence.json",
+    "sha256": "4ef6ef0c15a725d71a3e581c740e33146b6eee0e5d60f03e2eeef3c67819bf4c",
+    "note": "Derived from historical manifest; pending delivery fields updated without changing native evidence."
+  }
+}

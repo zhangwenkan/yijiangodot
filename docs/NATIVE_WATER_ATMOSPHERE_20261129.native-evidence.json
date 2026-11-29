@@ -1,0 +1,504 @@
+{
+  "schema": "native_water_small_evidence_manifest_v1",
+  "date": "2026-11-29",
+  "map": "youxian",
+  "source_scope": "Local installed cooked game assets and captured runtime DXBC/bindings; not the developer's source project or complete original source code.",
+  "large_evidence_is_local_only": true,
+  "capture": {
+    "sha256": "36ccf2e50fc8b7468d43586c1af31d0b096dcc900e72c6b2c3e3bb773b25bfeb",
+    "bytes": 346954885
+  },
+  "inventory": {
+    "total_draws": 1971,
+    "continuous_draw_indices": [
+      0,
+      1970
+    ],
+    "segments": [
+      {
+        "version": 1,
+        "draw_count": 1450,
+        "draw_index_first": 0,
+        "draw_index_last": 1449,
+        "event_first": 844,
+        "event_last": 12867
+      },
+      {
+        "version": 2,
+        "draw_count": 401,
+        "draw_index_first": 1450,
+        "draw_index_last": 1850,
+        "event_first": 12879,
+        "event_last": 18184
+      },
+      {
+        "version": 3,
+        "draw_count": 120,
+        "draw_index_first": 1851,
+        "draw_index_last": 1970,
+        "event_first": 18204,
+        "event_last": 19774
+      }
+    ],
+    "full_dxbc_hash_coverage": "All draw VS/PS; v1-only resources do not have stored SHEX hashes.",
+    "unique_native_shader_resources": 204,
+    "unique_native_full_hashes": 161,
+    "draw_stage_scope": "VS and PS, not every GPU stage/resource/pixel."
+  },
+  "identity": {
+    "ocean_color_events": [
+      18601,
+      18678,
+      18680,
+      18682,
+      18684,
+      18686,
+      18688,
+      18760,
+      18840
+    ],
+    "ocean_cooked": {
+      "vs_start": 37513,
+      "vs_sha256": "2406d081c11ea04257f3f76daf3dc6aa3832648d6c1245c5a020e06f4a1ed0d9",
+      "ps_start": 86222,
+      "ps_sha256": "3a3daa502d439d51622ca046f07f9cb62905fcab03f2a6f2860f0292096f745f"
+    },
+    "water_color_event": 18651,
+    "water_color_sha256": {
+      "vs": "01d901fd48b98e757a1db5c26b37077476cca29899b88c1c2fdbcb76c3fb8065",
+      "ps": "98fbebe9dc979ea1a0a50fd41055922683af85e5644dd222f1d377cf75aeb79f"
+    },
+    "water_color_cooked_offset_known": false,
+    "water_distortion_event": 18916,
+    "water_distortion_cooked": {
+      "vs_start": 120783,
+      "vs_sha256": "1298fe1d76f078a31bf1df582303366cff15f209c3e0217a3a3b3f156c60ba01",
+      "ps_start": 186027,
+      "ps_sha256": "453296dbba343168fb49fafc95a98c539157f4461310be11d44a509d4c7ac384"
+    },
+    "water_link": {
+      "local_factory_cb_resource": "ResourceId::21533",
+      "local_factory_cb_bytes_equal": true,
+      "vertex_attribute_resources": [
+        "ResourceId::21524",
+        "ResourceId::21523"
+      ],
+      "material_resource": "ResourceId::29074",
+      "material_bytes_equal_across_four_bindings": true,
+      "material_sha256": "ee28dff246d0c2c489280f1e21d34d5a8e102cf5efe47d18ffc13b51735f27f3",
+      "matching_texture_pairs": [
+        {
+          "color_slot": 13,
+          "distortion_slot": 1,
+          "resource": "ResourceId::36332"
+        },
+        {
+          "color_slot": 14,
+          "distortion_slot": 2,
+          "resource": "ResourceId::36333"
+        },
+        {
+          "color_slot": 15,
+          "distortion_slot": 3,
+          "resource": "ResourceId::36338"
+        },
+        {
+          "color_slot": 16,
+          "distortion_slot": 4,
+          "resource": "ResourceId::36340"
+        },
+        {
+          "color_slot": 17,
+          "distortion_slot": 5,
+          "resource": "ResourceId::36322"
+        },
+        {
+          "color_slot": 18,
+          "distortion_slot": 6,
+          "resource": "ResourceId::36308"
+        },
+        {
+          "color_slot": 19,
+          "distortion_slot": 7,
+          "resource": "ResourceId::36302"
+        },
+        {
+          "color_slot": 20,
+          "distortion_slot": 8,
+          "resource": "ResourceId::36303"
+        }
+      ]
+    },
+    "unclassified_event": {
+      "event": 18722,
+      "reason": "Shared Ocean VS alone does not identify unknown PS material."
+    }
+  },
+  "atmosphere": {
+    "path": "old AtmosphericFog as alternative to vertex HeightFog",
+    "equal_active_instructions": 547,
+    "normalized_active_sha256": "6d1402931e126c6e90e24eee40908e6d14a2ead2b8d445e051d7065a3185c448",
+    "normalization": "Only abstract initial world-position operand and rename Ocean temporary scalar r0.x/r0.xxxx to Water r0.w/r0.wwww; no arithmetic, constants, control flow or sampler remapping.",
+    "view_cb_sha256": "d9f85432894b39dd39132cd434d03dab82cfd8fa65d5f9185b635d4b570e2db1",
+    "world_coordinate_mapping": "world_ue_cm = world_godot.xzy * 100; direction_ue = direction_godot.xzy",
+    "evaluation_order": "Water vertex displacement then atmosphere evaluation; compose C*T + A.rgb, not additional A on top of vertex H.",
+    "pre_exposure_this_frame": 1.0,
+    "vs_volume_control": {
+      "register": "cb0[182].y",
+      "value": 0.0
+    },
+    "ps_volume_control": {
+      "register": "cb1[114].w",
+      "value": 0.0
+    },
+    "cb_readbacks_verified": 24,
+    "lut_bindings_same": true,
+    "gpu_lut_raw_bytes_dumped": false,
+    "policy_parameters": [
+      {
+        "field": "sun_power",
+        "register": "cb0[157].w",
+        "native": 1.5,
+        "candidate": 1.5,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "fog_power",
+        "register": "cb0[158].x",
+        "native": 8.0,
+        "candidate": 8.0,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "inverse_density",
+        "register": "cb0[158].y",
+        "native": 100.0,
+        "candidate": 100.00000223517424,
+        "difference": -2.2351742359205673e-06,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "density_offset",
+        "register": "cb0[158].z",
+        "native": 0.0,
+        "candidate": 0,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "ground_offset_cm",
+        "register": "cb0[158].w",
+        "native": -100000.0,
+        "candidate": -100000,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "distance_scale",
+        "register": "cb0[159].x",
+        "native": 3.0,
+        "candidate": 3.0,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "altitude_scale",
+        "register": "cb0[159].y",
+        "native": 1.0,
+        "candidate": 1,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "rayleigh_height_km",
+        "register": "cb0[159].z",
+        "native": 3.375,
+        "candidate": 3.375,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "start_km",
+        "register": "cb0[159].w",
+        "native": 0.07499999552965164,
+        "candidate": 0.07500000000000001,
+        "difference": -4.470348369256527e-09,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "distance_offset_km",
+        "register": "cb0[160].x",
+        "native": 0.0,
+        "candidate": 0,
+        "difference": 0.0,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "sun_half_angle_cos",
+        "register": "cb0[169].x",
+        "native": 0.9999890923500061,
+        "candidate": 0.9999890728403691,
+        "difference": 1.950963701702335e-08,
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "sun_rgb_linear",
+        "register": "cb0[163].xyz",
+        "native": [
+          30.0,
+          30.0,
+          28.67919921875
+        ],
+        "candidate": [
+          30.0,
+          30.0,
+          28.67919921875
+        ],
+        "difference": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "sun_direction_ue",
+        "register": "cb0[161].xyz",
+        "native": [
+          -0.6946803331375122,
+          -0.48642024397850037,
+          0.5299193263053894
+        ],
+        "candidate": [
+          -0.6946803316219238,
+          -0.48642040484769206,
+          0.5299192642332049
+        ],
+        "difference": [
+          -1.515588432532411e-09,
+          1.608691916898941e-07,
+          6.207218450349217e-08
+        ],
+        "close_within_1e_6_relative": true
+      },
+      {
+        "field": "sun_luminance_linear",
+        "register": "cb0[167].xyz",
+        "native": [
+          437733.90625,
+          437733.90625,
+          418461.90625
+        ],
+        "candidate": [
+          436952.36951138976,
+          436952.36951138976,
+          417714.8018107337
+        ],
+        "difference": [
+          781.5367386102444,
+          781.5367386102444,
+          747.1044392663171
+        ],
+        "close_within_1e_6_relative": false
+      }
+    ],
+    "sun_disk": {
+      "native_cosine": 0.9999890923500061,
+      "native_disk_rgb": [
+        437733.90625,
+        437733.90625,
+        418461.90625
+      ],
+      "float32_result_using_native_cosine": [
+        437733.90625,
+        437733.90625,
+        418461.9375
+      ],
+      "all_three_components_exactly_match": false,
+      "float32_ulp_differences": [
+        0,
+        0,
+        1
+      ],
+      "relative_native_vs_candidate": [
+        0.001788608537548697,
+        0.001788608537548697,
+        0.001788551509373626
+      ],
+      "interpretation": "Using native float32 cosine before solid-angle division explains the discrepancy: R/G match exactly and B is within one float32 ULP. This does not prove the precise native floating-point operation order."
+    }
+  },
+  "reflection": {
+    "water_native_cube": {
+      "resource": "ResourceId::31666",
+      "size": [
+        128,
+        128,
+        6
+      ],
+      "mips": 8,
+      "format": "RGBA16F",
+      "ps_slot": 4
+    },
+    "water_native_sample_tint_rgb": [
+      1.100000023841858,
+      0.7792133688926697,
+      0.6002969145774841
+    ],
+    "ocean_native_cube": {
+      "resource": "ResourceId::21594",
+      "size": [
+        256,
+        256,
+        6
+      ],
+      "mips": 1,
+      "format": "RGBA16F",
+      "ps_slot": 9
+    },
+    "water_capture_array_all_black": true,
+    "cube_subresources_sha_verified": 60,
+    "deployed_godot_resource_matches_compared_capture": true,
+    "deployed_godot_resource_sha256": "382c2a7fa019bb3a65b25e2464e0a2f9bc2d5422178d3d516d3812dd8e126cfe",
+    "mapping": "Exact analytical face/texel permutation d_UE=d_Godot.xzy; no fit or orientation search.",
+    "texels_mapped_once": 98304,
+    "display_only_tone_map": "RGB/(1+RGB), then sRGB; same for both rows",
+    "upper_linear_statistics": {
+      "all_upper": {
+        "native_mean_rgb": [
+          0.8615931731959184,
+          1.2208592053502798,
+          2.168839873125156
+        ],
+        "godot_mean_rgb": [
+          0.859758410214757,
+          1.2193738745603089,
+          2.161810313196232
+        ],
+        "godot_over_native_linear_Y": 0.9983841408822391,
+        "blue_red_ratio_multiple": 0.998885966705198
+      },
+      "upper_elevation_0_15": {
+        "native_mean_rgb": [
+          1.6872344327844762,
+          2.3244152736208967,
+          3.630524330563689
+        ],
+        "godot_mean_rgb": [
+          1.695020239379713,
+          2.3405798395032535,
+          3.6668984564006424
+        ],
+        "godot_over_native_linear_Y": 1.0069385131220059,
+        "blue_red_ratio_multiple": 1.0053796112254778
+      },
+      "upper_elevation_15_45": {
+        "native_mean_rgb": [
+          0.7983071872852726,
+          1.122371061391768,
+          2.0491822714986903
+        ],
+        "godot_mean_rgb": [
+          0.7918300448091617,
+          1.1132627348987942,
+          2.0216098629003043
+        ],
+        "godot_over_native_linear_Y": 0.9911798248896235,
+        "blue_red_ratio_multiple": 0.9946145788258317
+      },
+      "upper_elevation_45_90": {
+        "native_mean_rgb": [
+          0.3456597300075871,
+          0.5595038801921735,
+          1.2709309491836023
+        ],
+        "godot_mean_rgb": [
+          0.3457478929520245,
+          0.5597299545624225,
+          1.271760974283955
+        ],
+        "godot_over_native_linear_Y": 1.0004251100861503,
+        "blue_red_ratio_multiple": 1.0003979258154958
+      }
+    },
+    "previous_water_direction_roi_locator": {
+      "left_far_sea": {
+        "count": 20350,
+        "godot_over_native_linear_Y": 0.9725863497849105,
+        "blue_red_ratio_multiple": 0.9806833987516327
+      },
+      "left_nearshore": {
+        "count": 7692,
+        "godot_over_native_linear_Y": 0.8893985211082107,
+        "blue_red_ratio_multiple": 1.0826397939247157
+      }
+    },
+    "local_differences": [
+      "Horizon geometry and bamboo silhouettes",
+      "Cloud highlights",
+      "Native filtered black-hemisphere edge versus Godot hard mask"
+    ],
+    "limits": [
+      "Different capture time/origin/filter phase; not pixel-equal.",
+      "Old Godot reflection directions are a locator, not current native fragment directions or selected roughness mip.",
+      "Raw cube comparison excludes post-sampling tint and BRDF."
+    ]
+  },
+  "source_evidence_hashes": [
+    {
+      "evidence": "native-replay/v1/status.json",
+      "bytes": 1155739,
+      "sha256": "fc75699d94e98e53fff26aea8b10d4aa9290020173ecc265b9517cba98f26d56"
+    },
+    {
+      "evidence": "native-replay/v2/status.json",
+      "bytes": 1309935,
+      "sha256": "ecaf3fad713c2fed09d23c6f0f14bfd4c62864d8252db8a0d3ef94f9df8f1cef"
+    },
+    {
+      "evidence": "native-replay/v3/status.json",
+      "bytes": 563729,
+      "sha256": "b2b80cdc2904686d547309ba98a265e7f6b826c54d18b5e461583bff4846e19b"
+    },
+    {
+      "evidence": "native-replay/v4/status.json",
+      "bytes": 219008,
+      "sha256": "1e80ae35676a5de45b8d091c9fd6e3ebe64cf203ae56b94eb97665fef81bad85"
+    },
+    {
+      "evidence": "cpu-audit/inventory.json",
+      "bytes": 129496,
+      "sha256": "15e74458821b31b03479b9d3fc74a7e255ff5f6e8c16e025cc18f4e9565d4f28"
+    },
+    {
+      "evidence": "cpu-audit/bound-water.json",
+      "bytes": 77248,
+      "sha256": "5ab9f8d2186411f45b283bd3ec135fec32b2fda47d9b674594bf0faad6bae103"
+    },
+    {
+      "evidence": "cpu-audit/cube-comparison.json",
+      "bytes": 42788,
+      "sha256": "3d0ac053d8a0f739e8b4325ccd1cb26815d8938b59c73f4ca80d27d1c7093b86"
+    },
+    {
+      "evidence": "visual/native-vs-godot-same-direction.png",
+      "bytes": 110751,
+      "sha256": "2282dbf7bc16085be2f27131fa8d4086d36ab53fb81a5ad144f6400c264806d3"
+    },
+    {
+      "evidence": "cpu-audit/replay-reader-boundary-tests.json",
+      "bytes": 1196,
+      "sha256": "869abc44b0fde3e7f1def354cd490671d4ad78a1ed98978926dc4dc14321de4e"
+    }
+  ],
+  "implementation_status": {
+    "production_changes": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "godot_gpu_verification": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "deployment": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "git_commit": "Completed production deployment and GPU verification are recorded separately in NATIVE_WATER_ATMOSPHERE_20261129.production.json; Git identity is the commit containing this document.",
+    "wuming_runtime_evidence": "not established by this Youxian frame",
+    "user_art_acceptance": "not claimed"
+  }
+}

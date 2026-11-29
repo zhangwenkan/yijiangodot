@@ -1,0 +1,127 @@
+{
+  "schema": "native_water_production_delivery_v1",
+  "runs": {
+    "production-checker-v1": {
+      "run": {
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 62.15599999999995,
+        "errors": [],
+        "warnings": []
+      },
+      "report_file": "production-checker-v1/data/report.json",
+      "report_sha256": "c3cbc1664838124f923135be0de03c52059f3ad3b33b546f0a100e69576a770c"
+    },
+    "production-default-v1": {
+      "run": {
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 119.03200000000015,
+        "errors": [],
+        "warnings": []
+      },
+      "report_file": "production-default-v1/data/production-sky-default-report.json",
+      "report_sha256": "7f75f1cc907549b4c3cb59da48cebbbec25353528187149a7d0da9fed3772a11"
+    },
+    "production-edges-v1": {
+      "run": {
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 113.98400000000038,
+        "errors": [],
+        "warnings": []
+      },
+      "report_file": "production-edges-v1/data/report.json",
+      "report_sha256": "03f2274fb44daf84fc482ee21f0e2e3abdb565a85fff14af28912bb35bde5413"
+    }
+  },
+  "deployment": {
+    "schema": "native-water-deployment-v1",
+    "root": "F:\\逸剑godot",
+    "baseline_head": "f5c59ffc5c8bc2ef9e17383f48c00af2df66eb4a",
+    "files": [
+      {
+        "path": "project/scripts/original_source_renderer.gd",
+        "before_sha256": "e3b718b0d510fef4697e84667aca0983037271570e966bec6178213b647dda03",
+        "after_sha256": "9e69c3bf023afd9c01072dabc04bcc622e5e038f341749efa9c18a014c1e4662",
+        "bytes": 18561
+      },
+      {
+        "path": "project/sky_capture_candidate/capture_source_sky.gd",
+        "before_sha256": "6f6157da81ac893b7af498fa2e25ecbead0c8686bf0cf75066c8bcd4bfe403e3",
+        "after_sha256": "eb05786e7d128e59f4e4fdab3c207902f10e1a61a41cb72d3ce3160c553c656d",
+        "bytes": 19598
+      },
+      {
+        "path": "project/source_vertex_atmosphere_candidate/source_vertex_atmosphere_adapter.gd",
+        "before_sha256": null,
+        "after_sha256": "b67119bcf38341972132a56f9e46af3cce69ed293900260fa8c06c88b3b5ed37",
+        "bytes": 19715
+      },
+      {
+        "path": "project/source_vertex_atmosphere_candidate/source_vertex_atmosphere.gdshaderinc",
+        "before_sha256": null,
+        "after_sha256": "b366a54e94f00f06ae74f681784cf4ae199ae2ac58933e2bc4be4928deaba438",
+        "bytes": 21290
+      },
+      {
+        "path": "project/sh9_candidate/wuming-source-sh9.json",
+        "before_sha256": "6f231e6fce28ce9d8330a26762c5418b2bc70053e0f62d25da5e37391ab24747",
+        "after_sha256": "d2fa161204514dbb515b5d308b43bcd1aacdfca17b0809646f0cb37b4e4eecf1",
+        "bytes": 7928
+      },
+      {
+        "path": "project/source_reflection_candidate/wuming-source-scene-capture.res",
+        "before_sha256": "b2ce34ffabb634b47d2095cae2681d314f992984a9f93798ba609c3f7fa84e6b",
+        "after_sha256": "6bb8860387d7071cefd711d7be2afd42bdf3f8f9f58896f002370f9715d9dfb6",
+        "bytes": 787896
+      },
+      {
+        "path": "project/sh9_candidate/youxian-source-sh9.json",
+        "before_sha256": "f5b27e43f6fcd527c60cfcf743101cb5e8c8aaea9ce7399603277e7d93690e38",
+        "after_sha256": "b2d4f4657e8ba5aaf9f1e6b93ccd9a14cf4e4465632054e04ed1aeb4baa43604",
+        "bytes": 7928
+      },
+      {
+        "path": "project/source_reflection_candidate/youxian-source-scene-capture.res",
+        "before_sha256": "382c2a7fa019bb3a65b25e2464e0a2f9bc2d5422178d3d516d3812dd8e126cfe",
+        "after_sha256": "b3ee18b066b971b52860c9cd3196079c369fcc593b78d48c9aad2ac85a214971",
+        "bytes": 787896
+      },
+      {
+        "path": "tools/verification/water_atmosphere/verify_production.gd",
+        "before_sha256": null,
+        "after_sha256": "a93ba16ff90289930b9b0ba7205b9a1d3135e9354423e2d3963d8b306ada389d",
+        "bytes": 13494
+      },
+      {
+        "path": "tools/verification/water_atmosphere/verify_edges.gd",
+        "before_sha256": null,
+        "after_sha256": "d1fa7447efd7cb4b9503813278889c2f323d8e93e2db59cfa41196e1b74f9ff8",
+        "bytes": 8275
+      },
+      {
+        "path": "tools/verification/sky_fog/verify_default.gd",
+        "before_sha256": "9cfb353d15d42a8a1a34e3c7cc55d715798055316671cbe52985674dd8289d6c",
+        "after_sha256": "4217890fa13562ba17bd76f4ceb4bb176c823f58feedb7d18c8e3073e85f83b4",
+        "bytes": 15990
+      }
+    ],
+    "status": "deployed-hashes-verified"
+  },
+  "scope": "Direct house state changes; not doorway walk or full image equivalence. Original Youxian active shaders confirmed; Wuming shared-material inference.",
+  "known_observation": {
+    "map": "youxian",
+    "pair": "outdoor-initial -> outdoor-1",
+    "changed_png_pixels": 781,
+    "max_u8_difference": 6,
+    "root_cause": "undetermined"
+  },
+  "review": "artifacts/native-water-atmosphere-20261129/index.html"
+}
