@@ -1,0 +1,81 @@
+{
+  "schema": "water_sampler_core_files_v1",
+  "self_excluded": true,
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "file": "analyze_compositor.py",
+      "bytes": 9773,
+      "sha256": "0175c6920c9340821f2ca78fb30eb8cb2b90e6fed4e46e6c7267429f25796d30"
+    },
+    {
+      "file": "audit_production_samplers_v3.py",
+      "bytes": 46417,
+      "sha256": "7028abd9e4bd953067b1ff9b29404c4e5742011fac2e0463c5e29947b480ba3c"
+    },
+    {
+      "file": "audit_sampler_v2.py",
+      "bytes": 19299,
+      "sha256": "583d237e16e29339463df58115296d3bf5b7b10dc604a147acf8da8fa09122c6"
+    },
+    {
+      "file": "failed-injected-capture.json",
+      "bytes": 2005,
+      "sha256": "c79b1a0dd6383be87fe5b24ef2738fffaa90512dd60bf8e53915ec96353de5ba"
+    },
+    {
+      "file": "historical-runs.json",
+      "bytes": 6249,
+      "sha256": "9e06379cecc2e82bee054279265fe1fbcec6be7738b92c282c728837676dd988"
+    },
+    {
+      "file": "package-provenance.json",
+      "bytes": 4041,
+      "sha256": "8743bb9eec9225a6d15690718a6bfe1cbe148603a1824aff1fe51164187c851d"
+    },
+    {
+      "file": "package-validation.json",
+      "bytes": 7877,
+      "sha256": "963e03e2b5ef280f94450b4fafa405ac160c3d8941ad74d95242f808e31eeed3"
+    },
+    {
+      "file": "probe_default_viewport_cap.gd",
+      "bytes": 2978,
+      "sha256": "5ff8478dfc2fd370993ac8b1f86b32136f06a00ab0468dae3e10300cf2bd96eb"
+    },
+    {
+      "file": "README.md",
+      "bytes": 11521,
+      "sha256": "2725f2b4d99a15ebb1e5c9474f2f3ce7d2847a1d0ef56c6492fe5ef7625147ce"
+    },
+    {
+      "file": "requirements.txt",
+      "bytes": 13,
+      "sha256": "21aa828e3ee8b30490bd0ed1456dfb5cd8ab0531e453179fa1c3f3f8616bccdc"
+    },
+    {
+      "file": "source-evidence-summary.json",
+      "bytes": 1429,
+      "sha256": "bd2dff1d8c77c9b33837d77ef5dd30a1025c58c9f6f089e24d4baf07a19eca20"
+    },
+    {
+      "file": "verify_installed_samplers.gd",
+      "bytes": 17441,
+      "sha256": "d368638eac8b5d4a692fa953fd43c9728c8ca335400643ba79e1e2896fb826c5"
+    },
+    {
+      "file": "verify_shader_guard_policy.gd",
+      "bytes": 6690,
+      "sha256": "47c1ad3a3ccac053e69d9a74459a86986204a5a340d6344f49862de594296358"
+    },
+    {
+      "file": "verify_water_sampler.gd",
+      "bytes": 31529,
+      "sha256": "a20b5b79d09a558a6b8179b40e82ae5de606dd1d8fc78e50d590284e7c61f745"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "failed_water_sampler_capture_facts_v1",
+  "source_run": "workbench/reports/water-sampler-20261129/runs/water-samplers-youxian-baseline-ready-20261129",
+  "source_sha256": {
+    "supervision\\audit.json": "5ec397f70cf81acc953def1eefbbf1e3dc0ccd046ebd01e64de61f60104516a4",
+    "supervision\\final.json": "8db1b5a5f0f4d1f22bb461e59f400e3fd9f9c1b3c1bfdf5b4890cc8cec85e362",
+    "gate\\captures\\result.json": "09bab5bf0569670fde5f7b450212d31706d8ae69b0faaccd843b49d31054d0e1",
+    "engine.log": "e8219696ae34429b7a755532d2c18327db6dbbafd03e607f8d6010dfeeae96a9"
+  },
+  "capture_passed": false,
+  "supervisor_elapsed_seconds": 21.828,
+  "target_process_exit": null,
+  "target_natural_exit": true,
+  "target_natural_exit_semantics": "Only that the target vanished without wrapper forced termination. This is NOT a normal or successful exit; the engine log reports Vulkan device loss and a signal 4 crash.",
+  "controller_process_exit": 0,
+  "controller_process_exit_semantics": "qrenderdoc host exit, not capture success; controller status is failed.",
+  "controller_status": "failed",
+  "controller_exit_code": 1,
+  "controller_captures": [],
+  "forced_terminations": [],
+  "timed_out": false,
+  "interrupted": false,
+  "inputs_unchanged": true,
+  "gate_report_exists": false,
+  "rdc_files": [],
+  "engine_failure_excerpt": [
+    "ERROR: Vulkan device was lost. This could be due to a driver issue, a hardware issue, or the driver resetting itself because it was unresponsive for too long (TDR).",
+    "CrashHandlerException: Program crashed with signal 4"
+  ],
+  "not_established": [
+    "READY gate completion",
+    "effective GPU sampler descriptors",
+    "restoration or shutdown success",
+    "image comparison",
+    "art acceptance"
+  ],
+  "next_action": "Stop similar injected capture and replay attempts. Root owns non-injected production deployment and serial runtime validation.",
+  "production_written_by_this_subagent": false,
+  "gpu_launched_by_this_subagent_for_handoff": false
+}

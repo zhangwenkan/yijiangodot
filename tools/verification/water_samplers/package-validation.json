@@ -1,0 +1,186 @@
+{
+  "schema": "water_sampler_core_package_cpu_validation_v1",
+  "gpu_launched_by_packager": false,
+  "production_writes_by_packager": false,
+  "python_in_memory_compilation_passed": true,
+  "personal_absolute_path_scan_passed": true,
+  "all_packaged_text_lf": true,
+  "byte_identical_frozen_tools": [
+    "verify_water_sampler.gd",
+    "verify_installed_samplers.gd",
+    "probe_default_viewport_cap.gd",
+    "verify_shader_guard_policy.gd"
+  ],
+  "portable_cpu_runs": [
+    {
+      "name": "wuming-vulkan-portable-final",
+      "tool": "audit_sampler_v2.py",
+      "exit_code": 0,
+      "checks": 660,
+      "passed": true,
+      "failed_checks": 0,
+      "runtime_failures": 0,
+      "complete_json_equals_original_audit": true,
+      "source": {
+        "archive_path": "workbench/reports/water-sampler-20261129/wuming-cpu-v2/audit.json",
+        "sha256": "7f17e85073d98415d0af5a84db18ccc29295e7d1ad23828f8a69ce9f48a943d0"
+      },
+      "portable_result": {
+        "archive_path": "workbench/reports/water-sampler-20261129/core-validation/wuming-portable-final/audit.json",
+        "sha256": "7f17e85073d98415d0af5a84db18ccc29295e7d1ad23828f8a69ce9f48a943d0"
+      },
+      "executed_tool_sha256": "583d237e16e29339463df58115296d3bf5b7b10dc604a147acf8da8fa09122c6",
+      "matches_current_packaged_tool": true
+    },
+    {
+      "name": "youxian-vulkan-portable-final",
+      "tool": "audit_sampler_v2.py",
+      "exit_code": 1,
+      "checks": 660,
+      "passed": false,
+      "failed_checks": 11,
+      "runtime_failures": 16,
+      "complete_json_equals_original_audit": true,
+      "source": {
+        "archive_path": "workbench/reports/water-sampler-20261129/youxian-cpu-v2/audit.json",
+        "sha256": "402b33d4f3f593b2908f34e5f1a19590b124ab7179c46f783276f4b52ab068fe"
+      },
+      "portable_result": {
+        "archive_path": "workbench/reports/water-sampler-20261129/core-validation/youxian-portable-final/audit.json",
+        "sha256": "402b33d4f3f593b2908f34e5f1a19590b124ab7179c46f783276f4b52ab068fe"
+      },
+      "executed_tool_sha256": "583d237e16e29339463df58115296d3bf5b7b10dc604a147acf8da8fa09122c6",
+      "matches_current_packaged_tool": true
+    },
+    {
+      "name": "production-portable",
+      "tool": "audit_production_samplers_v3.py",
+      "exit_code": 0,
+      "checks": 1518,
+      "passed": true,
+      "all_check_labels_and_results_equal_original_audit": true,
+      "installed_counts": {
+        "visits": 3,
+        "phases": 9,
+        "phase_color_bindings": 99,
+        "shutdown_color_bindings": 33,
+        "phase_normal_bindings": 54,
+        "shutdown_normal_bindings": 18,
+        "pngs": 9
+      },
+      "capture_raw_files": 24,
+      "source": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-cpu-v3/audit.json",
+        "sha256": "bee84eb12593ba999c5b4fa3c4e5a16e92f414f89d512931325c6b93a026d7ea"
+      },
+      "portable_result": {
+        "archive_path": "workbench/reports/water-sampler-20261129/core-validation/production-portable/audit.json",
+        "sha256": "e9feee8a62c5e0fce9324a7c6d0935ca7bbad2d90ed0b5066d8a369d25935b29"
+      },
+      "exact_source_mapping_used": false,
+      "scope": "Paths and tool identity differ; all 1518 original check labels and results remain identical.",
+      "executed_tool_sha256": "ede52f7989cf84f2b6b71fd389e9036dc39fa1d08c163d8a73291a5c8f6e54fc",
+      "matches_current_packaged_tool": false
+    },
+    {
+      "name": "production-portable-mapped",
+      "tool": "audit_production_samplers_v3.py",
+      "exit_code": 0,
+      "checks": 1518,
+      "passed": true,
+      "all_check_labels_and_results_equal_original_audit": true,
+      "installed_counts": {
+        "visits": 3,
+        "phases": 9,
+        "phase_color_bindings": 99,
+        "shutdown_color_bindings": 33,
+        "phase_normal_bindings": 54,
+        "shutdown_normal_bindings": 18,
+        "pngs": 9
+      },
+      "capture_raw_files": 24,
+      "source": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-cpu-v3/audit.json",
+        "sha256": "bee84eb12593ba999c5b4fa3c4e5a16e92f414f89d512931325c6b93a026d7ea"
+      },
+      "portable_result": {
+        "archive_path": "workbench/reports/water-sampler-20261129/core-validation/production-portable-mapped/audit.json",
+        "sha256": "27ac2fba17d72a46816a1b854133042ee8be8e32a0b68c606e121c99e457c02c"
+      },
+      "exact_source_mapping_used": true,
+      "scope": "Paths and tool identity differ; all 1518 original check labels and results remain identical.",
+      "executed_tool_sha256": "ede52f7989cf84f2b6b71fd389e9036dc39fa1d08c163d8a73291a5c8f6e54fc",
+      "matches_current_packaged_tool": false
+    },
+    {
+      "name": "compositor-portable",
+      "tool": "analyze_compositor.py",
+      "exit_code": 0,
+      "passed": true,
+      "portable_result": {
+        "archive_path": "workbench/reports/water-sampler-20261129/core-validation/compositor-portable/analysis.json",
+        "sha256": "a58aecb9df63ca22c17b27c0c3d52d06b84363e0b1d4ee5218660a48894c0360"
+      },
+      "scope": "Structural cache analysis only; does not waive image failures.",
+      "executed_tool_sha256": "0175c6920c9340821f2ca78fb30eb8cb2b90e6fed4e46e6c7267429f25796d30",
+      "matches_current_packaged_tool": true
+    },
+    {
+      "name": "production-portable-eof-final",
+      "tool": "audit_production_samplers_v3.py",
+      "exit_code": 0,
+      "checks": 1518,
+      "passed": true,
+      "all_check_labels_and_results_equal_original_audit": true,
+      "installed_counts": {
+        "visits": 3,
+        "phases": 9,
+        "phase_color_bindings": 99,
+        "shutdown_color_bindings": 33,
+        "phase_normal_bindings": 54,
+        "shutdown_normal_bindings": 18,
+        "pngs": 9
+      },
+      "capture_raw_files": 24,
+      "source": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-cpu-v3/audit.json",
+        "sha256": "bee84eb12593ba999c5b4fa3c4e5a16e92f414f89d512931325c6b93a026d7ea"
+      },
+      "portable_result": {
+        "archive_path": "workbench/reports/water-sampler-20261129/core-validation/production-portable-eof-final/audit.json",
+        "sha256": "6e061712714844247a726cc70042fae2cfd5620fc5c2c27ff3e228dea61e32ac"
+      },
+      "exact_source_mapping_used": true,
+      "executed_tool_sha256": "7028abd9e4bd953067b1ff9b29404c4e5742011fac2e0463c5e29947b480ba3c",
+      "matches_current_packaged_tool": true,
+      "scope": "Final current packaged auditor after EOF whitespace-only correction; CPU run only, no GPU invocation."
+    }
+  ],
+  "limits": [
+    "No packaged GPU rerun. Byte-identical GDScript sources reference their separately archived original runs.",
+    "Only explicitly supplied local roots and exact source mappings are used by portable Python tools.",
+    "Youxian Vulkan sixteen runtime strict failures remain failures.",
+    "No effective Godot GPU sampler descriptor proof or art acceptance."
+  ],
+  "eof_whitespace_correction": {
+    "files": [
+      {
+        "file": "README.md",
+        "before_sha256": "4d7f05e89306e829b978ee02de11f878560b48ac5ca31882214ae7e05524b0ae",
+        "after_sha256": "2725f2b4d99a15ebb1e5c9474f2f3ce7d2847a1d0ef56c6492fe5ef7625147ce",
+        "before_bytes": 11522,
+        "after_bytes": 11521,
+        "only_removed_bytes": "one trailing LF"
+      },
+      {
+        "file": "audit_production_samplers_v3.py",
+        "before_sha256": "ede52f7989cf84f2b6b71fd389e9036dc39fa1d08c163d8a73291a5c8f6e54fc",
+        "after_sha256": "7028abd9e4bd953067b1ff9b29404c4e5742011fac2e0463c5e29947b480ba3c",
+        "before_bytes": 46418,
+        "after_bytes": 46417,
+        "only_removed_bytes": "one trailing LF"
+      }
+    ],
+    "scope": "Removed exactly one redundant final LF from each file; no other bytes changed. Prior CPU runs remain archived; final auditor rerun separately below."
+  }
+}

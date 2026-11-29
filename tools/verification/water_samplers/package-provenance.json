@@ -1,0 +1,75 @@
+{
+  "schema": "water_sampler_core_package_v1",
+  "files": [
+    {
+      "file": "verify_water_sampler.gd",
+      "source_archive_path": "candidate-stage/verify_water_sampler.gd",
+      "source_sha256": "a20b5b79d09a558a6b8179b40e82ae5de606dd1d8fc78e50d590284e7c61f745",
+      "packaged_sha256": "a20b5b79d09a558a6b8179b40e82ae5de606dd1d8fc78e50d590284e7c61f745",
+      "bytes": 31529,
+      "byte_identical_to_source": true,
+      "validation_scope": "Byte-identical frozen checker used by archived Wuming Vulkan, Youxian Vulkan and Youxian D3D12 runs; statuses remain separate."
+    },
+    {
+      "file": "verify_installed_samplers.gd",
+      "source_archive_path": "production-validation/verify_installed_samplers.gd",
+      "source_sha256": "d368638eac8b5d4a692fa953fd43c9728c8ca335400643ba79e1e2896fb826c5",
+      "packaged_sha256": "d368638eac8b5d4a692fa953fd43c9728c8ca335400643ba79e1e2896fb826c5",
+      "bytes": 17441,
+      "byte_identical_to_source": true,
+      "validation_scope": "CPU packaging only; not rerun by this packager"
+    },
+    {
+      "file": "probe_default_viewport_cap.gd",
+      "source_archive_path": "production-validation/probe_default_viewport_cap.gd",
+      "source_sha256": "5ff8478dfc2fd370993ac8b1f86b32136f06a00ab0468dae3e10300cf2bd96eb",
+      "packaged_sha256": "5ff8478dfc2fd370993ac8b1f86b32136f06a00ab0468dae3e10300cf2bd96eb",
+      "bytes": 2978,
+      "byte_identical_to_source": true,
+      "validation_scope": "CPU packaging only; not rerun by this packager"
+    },
+    {
+      "file": "audit_sampler_v2.py",
+      "source_archive_path": "audit_sampler_v2.py",
+      "source_sha256": "d9dad6f4c2c12de6860a9970247a2fb936d397346d707cdde14667ee659791fb",
+      "packaged_sha256": "583d237e16e29339463df58115296d3bf5b7b10dc604a147acf8da8fa09122c6",
+      "bytes": 19299,
+      "byte_identical_to_source": false,
+      "validation_scope": "Portable required --project and optional SHA-preserving --source-map adaptation; CPU validation only. Does not inherit source executable-run claim."
+    },
+    {
+      "file": "analyze_compositor.py",
+      "source_archive_path": "candidate-stage/compositor-diff-review/analyze_compositor.py",
+      "source_sha256": "88704ba404dda8ff508f9c12dd744ce0ca6b27eea38c3cddcc6209c3996c9295",
+      "packaged_sha256": "0175c6920c9340821f2ca78fb30eb8cb2b90e6fed4e46e6c7267429f25796d30",
+      "bytes": 9773,
+      "byte_identical_to_source": false,
+      "validation_scope": "CLI-path adaptation; CPU structural review only. audit_sampler_v2.py embeds the required strict camera checks and does not import this standalone explanatory helper."
+    },
+    {
+      "file": "verify_shader_guard_policy.gd",
+      "source_archive_path": "shader-guard-lf-candidate-v2/verify_shader_guard_policy.gd",
+      "source_sha256": "47c1ad3a3ccac053e69d9a74459a86986204a5a340d6344f49862de594296358",
+      "packaged_sha256": "47c1ad3a3ccac053e69d9a74459a86986204a5a340d6344f49862de594296358",
+      "bytes": 6690,
+      "byte_identical_to_source": true,
+      "validation_scope": "Byte-identical frozen checker used for original eighteen-case headless guard policy run. Not rerun by packager; no renderer source is bundled."
+    },
+    {
+      "file": "audit_production_samplers_v3.py",
+      "source_archive_path": "production-validation/audit_production_samplers_v3.py",
+      "source_sha256": "2ccb89ebd7de3d41cfb164447b0d3a53ce06a04c7300f48a78a02e531f32a68b",
+      "packaged_sha256": "7028abd9e4bd953067b1ff9b29404c4e5742011fac2e0463c5e29947b480ba3c",
+      "bytes": 46417,
+      "byte_identical_to_source": false,
+      "validation_scope": "CLI roots and exact historical source-path mapping adaptation; separate CPU validation only. Original bytes and hash chain remain unmodified."
+    }
+  ],
+  "default_loaded": false,
+  "assets_included": false,
+  "gpu_runs_by_packager": 0,
+  "readback_dependency": {
+    "project_relative_path": "scripts/verification/diagnostics/stage_readback.gd",
+    "sha256": "bab429351bea5de94238ef03918eec5406674896a2c919af8cf287cc3db685ec"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "water_sampler_historical_runs_v1",
+  "runs": [
+    {
+      "archive_path": "workbench/reports/water-sampler-20261129/wuming-cpu-v2/audit.json",
+      "sha256": "7f17e85073d98415d0af5a84db18ccc29295e7d1ad23828f8a69ce9f48a943d0",
+      "map": "wuming",
+      "driver": "vulkan",
+      "passed": true,
+      "checks": 660,
+      "runtime_strict_passed": true,
+      "runtime_failures": [],
+      "scope": "Original archived audit result, not a run of this portable package."
+    },
+    {
+      "archive_path": "workbench/reports/water-sampler-20261129/youxian-cpu-v2/audit.json",
+      "sha256": "402b33d4f3f593b2908f34e5f1a19590b124ab7179c46f783276f4b52ab068fe",
+      "map": "youxian",
+      "driver": "vulkan",
+      "passed": false,
+      "checks": 660,
+      "runtime_strict_passed": false,
+      "runtime_failures": [
+        "harbor-default-04-final-original-cap repeat: full-frame png_pixels_sha256 mismatch",
+        "harbor-default final cap restore: full-frame png_pixels_sha256 mismatch",
+        "harbor-route-nearby-00-original-cap repeat: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby-00-original-cap repeat: full-frame png_pixels_sha256 mismatch",
+        "harbor-route-nearby-01-baseline-8x repeat: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby-02-candidate-8x repeat: full-frame png_pixels_sha256 mismatch",
+        "harbor-route-nearby-03-restored-8x repeat: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby-03-restored-8x repeat: full-frame png_pixels_sha256 mismatch",
+        "harbor-route-nearby-04-final-original-cap repeat: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby-04-final-original-cap repeat: full-frame png_pixels_sha256 mismatch",
+        "harbor-route-nearby restored8 vs baseline8: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby restored8 repeat vs baseline8: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby restored8 repeat vs baseline8: full-frame png_pixels_sha256 mismatch",
+        "harbor-route-nearby final cap restore: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby final cap restore repeat: full-frame hdr_sha256 mismatch",
+        "harbor-route-nearby final cap restore repeat: full-frame png_pixels_sha256 mismatch"
+      ],
+      "scope": "Original archived audit result, not a run of this portable package."
+    },
+    {
+      "archive_path": "workbench/reports/water-sampler-20261129/youxian-d3d-cpu-v1/audit.json",
+      "sha256": "70530585f9e38c00ad3c92dd30f63a4a89c652c3366555424cdfce756f8cbb0c",
+      "map": "youxian",
+      "driver": "d3d12",
+      "passed": true,
+      "checks": 660,
+      "runtime_strict_passed": true,
+      "runtime_failures": [],
+      "scope": "Original archived audit result, not a run of this portable package.",
+      "runtime_process": {
+        "archive_path": "workbench/reports/water-sampler-20261129/youxian-d3d-ab-v1/run-result.json",
+        "sha256": "22fe9b69882391fbb0f1869be38575ba8cea9a1fa28dac9e38e7f58808fbc1e4",
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 53.04699999999866,
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ],
+  "limits": "D3D12 does not replace Vulkan failures. Original failure lists remain unchanged.",
+  "production_runs": [
+    {
+      "name": "installed-samplers-v1",
+      "process": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-samplers-v1/run-result.json",
+        "sha256": "3be8fcf1308aaa531206eee4fe5f904c17be716f37c8aeaafd585fd34363a057",
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 127.43699999999808,
+        "errors": [],
+        "warnings": []
+      },
+      "report": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-samplers-v1/data/installed-samplers-report.json",
+        "sha256": "87b623cb4ca0160c66943a0f7b30425e3ee08a77962e1761fbd12b2fbb94b9ed",
+        "passed": true,
+        "default_production_backend": true,
+        "failures": [],
+        "visits": 3,
+        "phases": 9
+      },
+      "cpu_audit": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-cpu-v2/audit.json",
+        "sha256": "9e2ef94ad7f5b0051aef2ffc841c64270d042e26e46312e52c5fa8ee1071388f",
+        "checks": 1483,
+        "passed": true,
+        "failures": []
+      },
+      "scope": "Separate original archived default-startup run; not GPU execution by this packager."
+    },
+    {
+      "name": "installed-samplers-v2",
+      "process": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-samplers-v2/run-result.json",
+        "sha256": "ad1c01bd2082cab542f44a31e1737c513914b21700ab73ad6e5c6e925c27dfec",
+        "exit": 0,
+        "timed_out": false,
+        "interrupted": false,
+        "runner_error": null,
+        "seconds": 120.125,
+        "errors": [],
+        "warnings": []
+      },
+      "report": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-samplers-v2/data/installed-samplers-report.json",
+        "sha256": "cc1befbb009f1652b3c5c16670e0ea613a900daf028a27839ba3f18ff25ba3e4",
+        "passed": true,
+        "default_production_backend": true,
+        "failures": [],
+        "visits": 3,
+        "phases": 9
+      },
+      "cpu_audit": {
+        "archive_path": "workbench/reports/water-sampler-20261129/installed-cpu-v3/audit.json",
+        "sha256": "bee84eb12593ba999c5b4fa3c4e5a16e92f414f89d512931325c6b93a026d7ea",
+        "checks": 1518,
+        "passed": true,
+        "failures": []
+      },
+      "scope": "Separate original archived default-startup run; not GPU execution by this packager."
+    }
+  ],
+  "guard_policy": {
+    "archive_path": "workbench/reports/water-sampler-20261129/shader-guard-lf-candidate-v2/policy-result.json",
+    "sha256": "6cfecf3607e420b82d839d19ca8190e64278feff7e7c84732569f177bb94ebcc",
+    "cases": 18,
+    "passed": true,
+    "failures": [],
+    "candidate_sha256": "23a7ffec86193c0e8242ce0a0ed26c17ce43ce37564c16ee2c64807d8f79a442",
+    "scope": "Original headless policy run; no scene rendering or GPU descriptor validation."
+  }
+}

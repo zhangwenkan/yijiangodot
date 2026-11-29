@@ -311,10 +311,14 @@ func shutdown() -> Dictionary:
 func _vertex_atmosphere_targets(world: Node, slug: String) -> Dictionary:
 	if slug not in ["wuming","youxian"]: return {"error":"Unaudited source map"}
 	var source_shaders := {
-		"res://shaders/original_water_approx.gdshader":"65e091578a39a725159f019140b724337d6d19601ec0c34d7c1756b54293022d",
+		"res://shaders/original_water_approx.gdshader":"6f546a4926800504e19c140e132c609d5ee7d4072fe3394e92c7c65ba9a8a42e",
 		"res://shaders/original_ocean_approx.gdshader":"27dd125524621e579362826abda384a8383abe6c3820920497079fcafb49170b"}
 	for path in source_shaders:
-		if FileAccess.get_sha256(path)!=source_shaders[path]: return {"error":"Recovered water shader changed; review vertex-atmosphere policy"}
+		var source_bytes := FileAccess.get_file_as_bytes(path)
+		var source_text := source_bytes.get_string_from_utf8()
+		if source_text.to_utf8_buffer()!=source_bytes: return {"error":"Recovered water shader changed; review vertex-atmosphere policy"}
+		var source_code := source_text.replace("\r\n","\n")
+		if source_code.contains("\r") or source_code.sha256_text()!=source_shaders[path]: return {"error":"Recovered water shader changed; review vertex-atmosphere policy"}
 	var materials: Array=[]
 	var seen: Dictionary={}
 	var counts := {"Water":0,"Ocean":0}

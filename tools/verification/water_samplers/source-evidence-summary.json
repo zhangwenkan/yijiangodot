@@ -1,0 +1,59 @@
+{
+  "schema": "water_sampler_source_summary_v1",
+  "source_archive": "workbench/reports/water-sampler-20261129/native-source-review",
+  "audit_sha256": "79405b04d9a4215a99a13bcde1e225fefa9651338db30337487838ee91be0a9e",
+  "checks_passed": 80,
+  "checks": 80,
+  "captured_draw": {
+    "map": "youxian",
+    "frame": 1987,
+    "event": 18651
+  },
+  "production_asset_slots": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "captured_asset_sampler": {
+    "slot": 0,
+    "address_uvw": "Wrap",
+    "min_mag_mip": "Anisotropic",
+    "max_anisotropy": 8,
+    "mip_bias": 0,
+    "min_lod": 0,
+    "max_lod": "FLT_MAX"
+  },
+  "production_textures": {
+    "normal": {
+      "count": 6,
+      "srv": "BC5_UNorm"
+    },
+    "color": {
+      "count": 11,
+      "srv": "BC1_UNormSRGB",
+      "mip_levels": 11
+    }
+  },
+  "sample_instruction": "sample_indexable(texture2d), implicit derivatives; no explicit LOD, bias or grad on these asset calls",
+  "production_sample_calls": 19,
+  "runtime_global_cvar_evidence": "Two archived Youxian logs each record r.MaxAnisotropy=8 at three times; not proof of every custom sampler.",
+  "limits": [
+    "No current Godot GPU sampler descriptor proof.",
+    "No full-map native equivalence or art acceptance.",
+    "Original t19/t20 rain pair remains absent; zero-RainScale behavior is unresolved."
+  ]
+}

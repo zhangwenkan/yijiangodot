@@ -177,3 +177,14 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - 缓存部署后的最终独审472项通过；SH仅input记录路径迁移及LF序列化改变，其余字段和限定转换后的完整字节一致，v1原始两项字节差异失败保留。对照页已实际检查地图/机位切换、25%滑块及居中，候选前后与正式截图分别说明。
 - 原GPU雨Z置1只量化其贡献，未部署固定Z/epsilon。原DebugPixel环境采样与真实GPU显著不一致，原cube mip0按模拟方向重算接近硬件，但失真原因仍未知，不据此认定Godot或原版LOD错误。portable取证工具只做CPU/退出码测试、未GPU复跑，历史v4/v6 strictfalse保留。
 - 水面偏鲜青蓝/亮度仍未解决，环境BRDF/透明受光/景深及微动态继续核对。默认实时TLV关闭，未新增正常速度视频，未达到100%或美术验收。核心Git排除原始资产和大分析，38个旧未跟踪uid保持。
+
+
+
+## Water各向异性采样与Git换行保护（2026-11-29）
+
+- 当前17张Water资产（6法线+11颜色）显式各向异性，project cap16→8是单独全局变更。原游仙frame1987/event18651 s0为wrap/aniso8/bias0/LOD0至FLT_MAX，19次当前资产采样使用隐式导数；原t19/t20雨输入未完整复原。两运行日志共6次cap8支持全局选择，但不冒称全部材质descriptor或无名原生同帧已验。
+- 两机位五阶段分离cap-only与Water-only。无名Vulkan89.297秒/660CPU过；游仙Vulkan54.406秒exit1保留16图像失败（CPU11组），默认控制PNG2px/附近HDR43px与PNG21px。游仙D3D诊断53.047秒/660过，不替代Vulkan失败、不改默认。相机首审失败经四行缓存/计数精确核验后修审核器，原报告保留；camera恢复后未额外render。
+- 三代码文件与两图四缓存已部署。反射92.875秒exit0clean、24raw重复exact/304CPU过；同源SH重算。默认Vulkan127.437秒及最终120.125秒均exit0clean，两图→无名重载/9set_inside/室内shutdown。不是穿门步行、全图重复或长期性能。最终CPU1518过；首审6项错误室内/下层Shader预期失败保留，v2按精确规则修复后1483过。
+- 水源码本机CRLF但Git LF原会破坏字节guard；renderer现仅对已知Water/Ocean做UTF8字节往返及CRLF→LF规范后SHA，真实内容、裸CR等继续拒绝。18case同引擎测试过，最终renderer23a7ffec86193c0e8242ce0a0ed26c17ce43ce37564c16ee2c64807d8f79a442。Water canonical LF6f546a49...、本机CRLF a2c7e662...；不按Git正常换行当内容损坏，也不删guard。
+- sameexe SubViewport探针root/project/newSub均enum3且不赋值，只证明属性，未直接回读capture sampler。RenderDoc额外单帧21.828秒READY前device-lost/signal4、RDC0；natural_exit仅未强杀，非exit0/恢复，停止同类路径。未取得Godot GPU descriptor，不把源码/API推导充运行GPU证据。
+- 对照页artifacts/water-sampler-20261129/index.html（Vulkan分离A/B+最终生产截图），大型证据压缩在workbench/reports/water-sampler-20261129，不进核心Git；小工具tools/verification/water_samplers，详细docs/WATER_SAMPLERS_20261129.md。旧38uid不提交。水偏鲜蓝/亮度、BRDF/透明受光、景深与微动态仍待核对，TLV默认关闭，无新正常速度视频，技术通过非美术验收。
