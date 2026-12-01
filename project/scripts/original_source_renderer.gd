@@ -311,7 +311,7 @@ func shutdown() -> Dictionary:
 func _vertex_atmosphere_targets(world: Node, slug: String) -> Dictionary:
 	if slug not in ["wuming","youxian"]: return {"error":"Unaudited source map"}
 	var source_shaders := {
-		"res://shaders/original_water_approx.gdshader":"6f546a4926800504e19c140e132c609d5ee7d4072fe3394e92c7c65ba9a8a42e",
+		"res://shaders/original_water_approx.gdshader":"8a3910a8c3555298e3bb7defb6ae2f270868b5b5678b2c47fe447de4706f1aa0",
 		"res://shaders/original_ocean_approx.gdshader":"27dd125524621e579362826abda384a8383abe6c3820920497079fcafb49170b"}
 	for path in source_shaders:
 		var source_bytes := FileAccess.get_file_as_bytes(path)

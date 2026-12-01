@@ -188,3 +188,11 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - 水源码本机CRLF但Git LF原会破坏字节guard；renderer现仅对已知Water/Ocean做UTF8字节往返及CRLF→LF规范后SHA，真实内容、裸CR等继续拒绝。18case同引擎测试过，最终renderer23a7ffec86193c0e8242ce0a0ed26c17ce43ce37564c16ee2c64807d8f79a442。Water canonical LF6f546a49...、本机CRLF a2c7e662...；不按Git正常换行当内容损坏，也不删guard。
 - sameexe SubViewport探针root/project/newSub均enum3且不赋值，只证明属性，未直接回读capture sampler。RenderDoc额外单帧21.828秒READY前device-lost/signal4、RDC0；natural_exit仅未强杀，非exit0/恢复，停止同类路径。未取得Godot GPU descriptor，不把源码/API推导充运行GPU证据。
 - 对照页artifacts/water-sampler-20261129/index.html（Vulkan分离A/B+最终生产截图），大型证据压缩在workbench/reports/water-sampler-20261129，不进核心Git；小工具tools/verification/water_samplers，详细docs/WATER_SAMPLERS_20261129.md。旧38uid不提交。水偏鲜蓝/亮度、BRDF/透明受光、景深与微动态仍待核对，TLV默认关闭，无新正常速度视频，技术通过非美术验收。
+
+## Water 副切线方向修正（2026-12-01）
+
+- 两图 Water 原 GLB 无 TANGENT accessor，但实际 Godot 导入生成切线。源 UV 导数及原 DXBC 期望 B≈−X，实际 GPU 导入 B≈+X，相差179.972°；当前主 Water 仅在输入处 `binormal_basis=-BINORMAL`，不改资产。UV 导数 fallback 和独立折射 water_accumulate 路径本来正确，必须保留原式，不得一起翻；六张法线 DDS 与源哈希吻合，不默认翻绿色通道。
+- renderer Water canonical LF guard 更新为8a3910a8c3555298e3bb7defb6ae2f270868b5b5678b2c47fe447de4706f1aa0；仍严格校验真实内容。两处原反射方向偏差3.744°/17.248°降到0.529°/0.155°，另近零法线点0.544°→0.716°残差保留。仅说明方向修正，不是水色、亮度或整个画面复原完成。
+- v5首次0capture、13readback timeout保留；v5b收齐13capture，80.297秒exit1，候选repeat仍21 HDR像素不同，PNG和三点/两局部重复一致，不能豁免全图strict失败。原态control及restore通过。不得跨run套用旧Ocean后层A/T，原版Water event与Godot POST_TRANSPARENT也不能直接当同一阶段比色。
+- 已重新捕获并成对部署两图cube/SH9：85.953秒exit0clean、24raw/12重复对exact，三项SH积分验证通过。默认Vulkan无名→游仙→无名114.938秒exit0clean，共15phase及3室内shutdown；独立CPU323项通过。未做新增穿门步行或长期性能验收，TLV仍默认关闭，未改灯光/曝光/底色/BRDF或Ocean。
+- 大证据与备份留C盘water-contribution-20261129目录（本轮启动日），小摘要见docs/WATER_BASIS_20261201.md；正式孤岛未写入，38旧uid保留不提交。下一步重点是同run分离反射辐射输入/BRDF/后续Ocean；不得统一去蓝压暗冒充源码复原。

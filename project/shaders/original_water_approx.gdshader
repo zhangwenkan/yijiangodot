@@ -118,7 +118,9 @@ void fragment() {
         +(n1.xy+n2.xy+n3.xy+n4.xy)*ocean_normal_strength)*overall_normal_power*normal_fade;
     vec3 tangent_normal = normalize(vec3(nxy,w1.z*w2.z*n1.z*n2.z*n3.z*n4.z));
     vec3 tangent_basis = TANGENT;
-    vec3 binormal_basis = BINORMAL;
+    // Imported Godot/MikkTSpace B is opposite to the recovered Water DXBC basis.
+    // Convert only the imported input; the UV-derivative fallback below is already source-aligned.
+    vec3 binormal_basis = -BINORMAL;
     vec2 imported_basis_lengths = vec2(length(tangent_basis),length(binormal_basis));
     if (force_uv_derivative_basis || min(imported_basis_lengths.x,imported_basis_lengths.y)<0.1) {
         vec3 dpdx = dFdx(VERTEX);
