@@ -299,6 +299,10 @@ func _setup_water() -> void:
 		_bind_recovered_water_material(mat, s, v)
 		mesh.material_override = mat
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Youxian native Water color draw uses 25,350 indices. Auto LOD changed UV/WPO interpolation.
+		# Favor the existing full-detail mesh only for the two audited Water instances.
+		if source in ["LV_WuMinDao_S.PersistentLevel.Water_Blueprint4.waterplane", "LV_YouXianCun_S.PersistentLevel.Water_Blueprint3.waterplane"]:
+			mesh.lod_bias = 128.0
 		mesh.set_meta("source_water_parameters", values)
 		mesh.set_meta("fidelity", mat.get_meta("fidelity"))
 		coverage["bound"]["water_meshes"] += 1

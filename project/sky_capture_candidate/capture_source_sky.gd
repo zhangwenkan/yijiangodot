@@ -37,7 +37,7 @@ func capture(scene_root: Node, world: Node3D, source_environment: Environment, o
 		"resolution":resolution,"near_m":20.0,"face_order":FACE_NAMES,"lower_hemisphere":"black, direction.y < 0",
 		"input_format":"RGBA16F scene-linear before postprocessing", "disabled":[],"roughness_overrides":0,
 		"roughness_unhandled":[],"captures":[],"sky_feedback_overrides":0,
-		"vertex_atmosphere_capture_overrides":0,"vertex_atmosphere_capture_errors":[],"sh9_feedback_overrides":0,"sh9_emission_feedback_overrides":0,"sh9_feedback_disable_errors":[],
+		"water_brdf_feedback_overrides":0,"water_brdf_feedback_errors":[],"vertex_atmosphere_capture_overrides":0,"vertex_atmosphere_capture_errors":[],"sh9_feedback_overrides":0,"sh9_emission_feedback_overrides":0,"sh9_feedback_disable_errors":[],
 		"time_policy":"Scene processing and shader TIME frozen for all six faces",
 		"orientation":"Godot probe directions/up; normal viewport readback flipped vertically once",
 		"limits":["Godot sky convolution is not UE third-order SH.","Existing cross-engine materials, fog and direct lights remain capture inputs.",
@@ -53,7 +53,7 @@ func capture(scene_root: Node, world: Node3D, source_environment: Environment, o
 	report["time_scale_during_capture"] = Engine.time_scale
 	_time_frozen = true
 	_scan_scene(scene_root)
-	if not report.vertex_atmosphere_capture_errors.is_empty():
+	if not report.vertex_atmosphere_capture_errors.is_empty() or not report.water_brdf_feedback_errors.is_empty():
 		_cleanup()
 		_busy=false
 		return {"error":"Unsupported vertex-atmosphere capture policy","report":report}
@@ -243,10 +243,14 @@ func _bind_material(material: Material) -> void:
 	var parameters: Dictionary = {}
 	for item in original.get_shader_uniform_list():
 		parameters[item.name] = material.get_shader_parameter(item.name)
+	var has_water_brdf := parameters.has("water_brdf_capture_suppressed")
 	var has_sh9 := parameters.has("source_sh9_enabled")
 	var sh9_emission := has_sh9 and bool(material.get_meta("source_two_sided_foliage",false))
 	_saved.append({"object":material,"shader":original,"parameters":parameters,
-		"sh9_feedback":has_sh9,"sh9_emission_feedback":sh9_emission})
+		"sh9_feedback":has_sh9,"sh9_emission_feedback":sh9_emission,"water_brdf_feedback":has_water_brdf})
+	if has_water_brdf:
+		material.set_shader_parameter("water_brdf_capture_suppressed",true)
+		report.water_brdf_feedback_overrides+=1
 	if has_sh9:
 		# SH also feeds leaf transmission through EMISSION. Disable its producer;
 		# clearing all EMISSION would erase real source-material self-illumination.
@@ -291,6 +295,11 @@ func _bind_material(material: Material) -> void:
 		material.set_shader_parameter("source_sh9_enabled",false)
 		if material.get_shader_parameter("source_sh9_enabled") != false:
 			report.sh9_feedback_disable_errors.append(original.resource_path)
+	if has_water_brdf:
+		# Custom RADIANCE cleanup cannot erase a reflection already added to EMISSION.
+		material.set_shader_parameter("water_brdf_capture_suppressed",true)
+		if material.get_shader_parameter("water_brdf_capture_suppressed")!=true:
+			report.water_brdf_feedback_errors.append(original.resource_path)
 	if parameters.has("source_vatm_enabled") and bool(parameters.source_vatm_enabled):
 		# Reflection captures disable the source sun disk in both full-screen and
 		# translucent vertex atmosphere. Preserve scattering and its EMISSION term.
@@ -346,6 +355,7 @@ func _cleanup() -> void:
 	_reader = null
 	var restoration_errors: Array[String] = []
 	var restored_entries := 0
+	var restored_water_brdf := 0
 	var restored_sh9 := 0
 	var restored_sh9_emission := 0
 	for i in range(_saved.size()-1,-1,-1):
@@ -362,6 +372,8 @@ func _cleanup() -> void:
 					restoration_errors.append("Shader parameter did not restore: "+str(parameter))
 			if object.get("shader")!=state.shader:
 				restoration_errors.append("Shader resource did not restore.")
+			if state.get("water_brdf_feedback",false) and object.call("get_shader_parameter","water_brdf_capture_suppressed")==state.parameters["water_brdf_capture_suppressed"]:
+				restored_water_brdf+=1
 			if state.get("sh9_feedback",false) and object.call("get_shader_parameter","source_sh9_enabled")==state.parameters["source_sh9_enabled"]:
 				restored_sh9 += 1
 				if state.get("sh9_emission_feedback",false): restored_sh9_emission += 1
@@ -377,6 +389,7 @@ func _cleanup() -> void:
 		restored_entries+=1
 	report["restored_scene_state"] = restoration_errors.is_empty()
 	report["restoration"] = {"entries":restored_entries,"errors":restoration_errors}
+	report["restored_water_brdf_feedback_overrides"] = restored_water_brdf
 	report["restored_sh9_feedback_overrides"] = restored_sh9
 	report["restored_sh9_emission_feedback_overrides"] = restored_sh9_emission
 	_saved.clear()

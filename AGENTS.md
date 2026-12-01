@@ -196,3 +196,12 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - v5首次0capture、13readback timeout保留；v5b收齐13capture，80.297秒exit1，候选repeat仍21 HDR像素不同，PNG和三点/两局部重复一致，不能豁免全图strict失败。原态control及restore通过。不得跨run套用旧Ocean后层A/T，原版Water event与Godot POST_TRANSPARENT也不能直接当同一阶段比色。
 - 已重新捕获并成对部署两图cube/SH9：85.953秒exit0clean、24raw/12重复对exact，三项SH积分验证通过。默认Vulkan无名→游仙→无名114.938秒exit0clean，共15phase及3室内shutdown；独立CPU323项通过。未做新增穿门步行或长期性能验收，TLV仍默认关闭，未改灯光/曝光/底色/BRDF或Ocean。
 - 大证据与备份留C盘water-contribution-20261129目录（本轮启动日），小摘要见docs/WATER_BASIS_20261201.md；正式孤岛未写入，38旧uid保留不提交。下一步重点是同run分离反射辐射输入/BRDF/后续Ocean；不得统一去蓝压暗冒充源码复原。
+
+
+## Water细节等级与显式反射候选（2026-12-01）
+
+- 默认仅两图准确主Water实例设置lod_bias128，优先已有完整网格，修正自动LOD改变UV/反光位置的问题；不改Ocean、其他LOD或几何/UV。游仙原draw25350索引有直接证据，无名为同源资产推断，128不等于任意距离强制base。局部正确击中亮云可能更亮，不称降亮修复。
+- LOD后两图cube/SH9成对刷新：capture83.828秒exit0，24raw的12对重复exact；默认无名→游仙→无名121.375秒exit0，15状态/3次室内shutdown通过。逐个导入基线核对3378/1784个非Water偏置不变，Water资源引用保持。独立432项通过不等于美术验收。
+- 新水面对照CMD/--source-water-brdf显式加载候选，F8切0/2、Tab隐藏提示。普通入口不加载。顺序transparent_sky→BRDF→vertex_atmosphere，反序恢复；capture必须明确抑制并恢复EMISSION反射，不能只清RADIANCE。
+- 同raw cube模式1/2才隔离BRDF；模式0/2也包含Godot过滤与raw差异。同输入三点反射红×1.46–1.48、绿基本不变、蓝+1–2%，不是全图提亮47%。整体青蓝/偏亮仍未解决。透明pass实际UBO flags偏移2700、limiter位8；勿用项目全局roughness limiter值误判，E仍1。
+- 候选历史游仙capture前后147px/227channels仅+1/255，右上背景虚焦交界，水域exact；仍保留全图严格失败。v8/v9/v10少量整图差异也未豁免。Rain Z、压缩/WPO、过滤/水层/景深和TLV仍有缺口。无新正常连续录像。详见docs/WATER_REFLECTION_20261201.md及C盘water-contribution-20261129/final-crosscheck。38旧未跟踪UID继续保留、不提交。

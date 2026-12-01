@@ -3,6 +3,7 @@
     [ValidateSet('vulkan', 'd3d12')][string]$RenderingDriver = '',
     [switch]$Inspect,
     [switch]$LegacyLighting,
+    [switch]$WaterReflectionCompare,
     [switch]$ForceImport,
     [switch]$CheckOnly,
     [switch]$NoPause,
@@ -128,6 +129,13 @@ function Read-SharedLaunchLog([string]$Path) {
 
 try {
     $title = if ($Map -eq 'wuming') { '无名岛' } else { '游仙村' }
+    if ($WaterReflectionCompare) {
+        if ($LegacyLighting) { throw '水面反射对照需要完整的当前渲染流程，不能与 LegacyLighting 同用。' }
+        if ($RenderingDriver -and $RenderingDriver -ne 'vulkan') { throw '本轮水面对照仅验证了 Vulkan，请使用默认入口。' }
+        $RenderingDriver = 'vulkan'
+        Write-LaunchStatus '水面反射对照：F8 在当前版本与原版公式候选之间切换；Tab 隐藏提示。'
+    }
+
     Write-LaunchStatus ('正在准备 Godot {0}。首次加载可能需要数十秒，请保留此窗口。' -f $title)
     Write-LaunchStatus ('启动记录：' + $launcherLog)
     if ($RenderingDriver) { Write-LaunchStatus ('本次指定渲染后端：{0} / Forward+；未改项目默认设置。' -f $RenderingDriver) }
@@ -144,7 +152,7 @@ try {
     $existing = @(Get-CimInstance Win32_Process -Filter "Name LIKE 'Godot%'" | Where-Object {
         $_.CommandLine -and $_.CommandLine.Replace('/', '\').ToLowerInvariant().Contains($normalizedProject) -and $_.CommandLine -notmatch '--headless|--editor'
     })
-    $sameMap = @($existing | Where-Object { $_.CommandLine.Contains('--map=' + $Map) })
+    $sameMap = @($existing | Where-Object { $_.CommandLine.Contains('--map=' + $Map) -and ($_.CommandLine.Contains('--source-water-brdf') -eq [bool]$WaterReflectionCompare) })
     if ($sameMap.Count -and -not $VerifyLaunch -and -not $RenderingDriver) {
         Write-LaunchStatus ('此地图已经运行，进程 {0}；请从任务栏切回游戏窗口。可在游戏界面切换地图。' -f $sameMap[0].ProcessId)
         exit 0
@@ -181,6 +189,7 @@ try {
     }
     if ($Inspect) { $gameArguments += '--inspect' }
     if ($LegacyLighting) { $gameArguments += '--legacy-lighting' }
+    if ($WaterReflectionCompare) { $gameArguments += @('--source-water-brdf', '--source-water-brdf-mode=2') }
     Write-LaunchStatus ('正在加载 {0}，游戏日志：{1}' -f $title, $runtimeLog)
     # Shell-launch the long-lived GUI so it does not retain this launcher's tool
     # stdout/stderr pipes. Retain its handle immediately for early-exit diagnostics.
@@ -210,6 +219,14 @@ try {
             }
         }
     }
+    if ($WaterReflectionCompare -and $ready) {
+        $marker = [regex]::Match($contents, '(?m)^SOURCE_WATER_BRDF_READY\s+(\{[^\r\n]+\})')
+        if (-not $marker.Success) { throw ('没有确认水面候选成功加载；请查看：' + $runtimeLog) }
+        $candidateState = $marker.Groups[1].Value | ConvertFrom-Json
+        if ($candidateState.map -ne $Map -or $candidateState.effective_mode -ne 2 -or $candidateState.reason) { throw ('水面候选未启用：' + $marker.Groups[1].Value) }
+        Write-LaunchStatus '已确认水面候选启用，按 F8 可切回当前版本对照。'
+    }
+    if ($WaterReflectionCompare -and -not $ready) { throw ('尚未确认水面候选载入完成；游戏进程保留，请查看：' + $runtimeLog) }
     if ($RenderingDriver -and -not $actualDriver) { throw ('未能从引擎日志确认指定渲染后端；请查看：' + $runtimeLog) }
     if ($RenderingDriver) { Write-LaunchStatus ('引擎日志确认后端：{0} / {1}。' -f $actualDriver, $actualMethod) }
     if ($ready) { Write-LaunchStatus ('{0}已载入，进程 {1}。WASD/方向键行走，Tab 隐藏界面。' -f $title, $game.Id) }

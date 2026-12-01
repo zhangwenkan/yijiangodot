@@ -13,6 +13,7 @@ var transparent_sky: Node
 var reflection: Node
 var height_fog: Node
 var vertex_atmosphere: Node
+var water_brdf: Node
 var local_lights: RefCounted
 var local_cones: RefCounted
 var character: RefCounted
@@ -133,6 +134,20 @@ func setup(scene: Node, enable_distortion := false, enable_atmosphere := false) 
 	separate_translucency = load("res://source_separate_translucency/separate_adapter.gd").new()
 	add_child(separate_translucency)
 	report["separate_translucency"] = separate_translucency.install(scene)
+	# No opt-in flag: no candidate resource is loaded or Water shader modified.
+	if "--source-water-brdf" in OS.get_cmdline_user_args():
+		if not enable_atmosphere:
+			report["water_brdf"]={"status":"not_installed","error":"Candidate requires current source atmosphere stack"}
+		else:
+			var candidate_mode := 2
+			for argument in OS.get_cmdline_user_args():
+				if argument.begins_with("--source-water-brdf-mode="): candidate_mode=clampi(int(argument.trim_prefix("--source-water-brdf-mode=")),0,3)
+			water_brdf=load("res://source_water_brdf_candidate/source_water_brdf_adapter.gd").new()
+			water_brdf.restore_on_exit_tree=false
+			add_child(water_brdf)
+			report["water_brdf"]=water_brdf.install(scene,{"mode":candidate_mode})
+			if report.water_brdf.has("error"):
+				water_brdf.queue_free();water_brdf=null
 	if enable_atmosphere:
 		# Last water-shader owner: transparent sky and all earlier adapters are installed.
 		vertex_atmosphere=load(get_script().resource_path.get_base_dir().path_join("../source_vertex_atmosphere_candidate/source_vertex_atmosphere_adapter.gd")).new()
@@ -148,10 +163,17 @@ func setup(scene: Node, enable_distortion := false, enable_atmosphere := false) 
 		if report.vertex_atmosphere.has("error"):
 			# No partial shader mutations are committed on install failure. Retain HeightFog.
 			report["vertex_atmosphere_fallback"]=str(report.vertex_atmosphere.error)
+			if is_instance_valid(water_brdf):
+				report["water_brdf_rollback"]=water_brdf.restore()
+				if report.water_brdf_rollback.errors.is_empty():
+					water_brdf.queue_free();water_brdf=null
 		else:
 			report["vertex_atmosphere_enabled"]=vertex_atmosphere.set_enabled(true,true)
 	scene.house_driver.house_state_changed.connect(_on_house_state)
 	_on_house_state(scene.house_driver.is_in_house)
+	if is_instance_valid(water_brdf):
+		var brdf_runtime: Dictionary=water_brdf.refresh_runtime_policy()
+		print("SOURCE_WATER_BRDF_READY ",JSON.stringify({"map":scene.slug,"effective_mode":brdf_runtime.effective_mode,"reason":brdf_runtime.reason}))
 	report.status = "installed"
 	print("SOURCE_RENDERER_READY ", JSON.stringify({"map":scene.slug,"sh_materials":report.sh.get("bound",0),"fog_materials":report.height_fog.get("bound",0),"cone_materials":report.local_cones.get("bound",0),"distortion":enable_distortion}))
 	return report
@@ -248,6 +270,8 @@ func shutdown() -> Dictionary:
 	if is_instance_valid(vertex_atmosphere):
 		var owner_errors: Array=vertex_atmosphere._owner_errors(true)
 		if not owner_errors.is_empty(): return {"status":"restore_blocked","vertex_atmosphere":{"restored":0,"errors":owner_errors}}
+	elif is_instance_valid(water_brdf) and not water_brdf.owns_top_shader():
+		return {"status":"restore_blocked","water_brdf":{"errors":["Later shader owner must restore first"]}}
 	# Flush the house's cached exterior state before restoring the renderer baseline.
 	if is_instance_valid(_scene) and is_instance_valid(_scene.house_driver):
 		_scene.house_driver.reset_outdoors()
@@ -257,6 +281,11 @@ func shutdown() -> Dictionary:
 	if is_instance_valid(vertex_atmosphere):
 		restored["vertex_atmosphere"]=vertex_atmosphere.restore()
 		if not restored.vertex_atmosphere.errors.is_empty():
+			restored.status="restore_blocked"
+			return restored
+	if is_instance_valid(water_brdf):
+		restored["water_brdf"]=water_brdf.restore()
+		if not restored.water_brdf.errors.is_empty():
 			restored.status="restore_blocked"
 			return restored
 	if is_instance_valid(separate_translucency): restored["separate_translucency"] = separate_translucency.restore()
@@ -296,6 +325,7 @@ func shutdown() -> Dictionary:
 	bloom = null
 	film = null
 	vertex_atmosphere = null
+	water_brdf = null
 	separate_translucency = null
 	reflection = null
 	transparent_sky = null
