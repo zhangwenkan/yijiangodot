@@ -1,0 +1,1162 @@
+{
+  "schema": "film_display_encoding_cpu_v1",
+  "scope": "PNG display output vs same-frame T5 display-linear half. CPU only. No native final-frame equivalence.",
+  "producer_passed": true,
+  "producer_failures_retained": [],
+  "errors": [],
+  "warnings": [
+    "WARNING: Native Film LUT: intentional diagnostic LUT failure; rendering established analytic Film fallback"
+  ],
+  "expected_warning_only": true,
+  "phases": [
+    {
+      "label": "generated-outdoor",
+      "hashes_match": true,
+      "before_exact_input": true,
+      "state_matches": true,
+      "single_srgb": {
+        "max_abs_codes": 1,
+        "mean_abs_codes": 0.025705645161290324,
+        "mismatch_channels": 153,
+        "signed_code_counts": {
+          "-1": 153,
+          "0": 5799
+        }
+      },
+      "no_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 33.770161290322584,
+        "mismatch_channels": 3951,
+        "signed_code_counts": {
+          "0": 2001,
+          "1": 43,
+          "2": 98,
+          "3": 54,
+          "4": 17,
+          "5": 25,
+          "6": 22,
+          "7": 57,
+          "8": 14,
+          "9": 60,
+          "10": 42,
+          "11": 44,
+          "12": 50,
+          "13": 48,
+          "14": 36,
+          "15": 28,
+          "16": 33,
+          "17": 13,
+          "18": 14,
+          "19": 14,
+          "20": 14,
+          "21": 10,
+          "22": 9,
+          "23": 25,
+          "24": 64,
+          "25": 26,
+          "26": 19,
+          "27": 31,
+          "28": 32,
+          "29": 18,
+          "30": 19,
+          "31": 29,
+          "32": 26,
+          "33": 17,
+          "34": 18,
+          "35": 15,
+          "36": 10,
+          "37": 15,
+          "38": 15,
+          "39": 11,
+          "40": 16,
+          "41": 11,
+          "42": 22,
+          "43": 29,
+          "44": 31,
+          "45": 92,
+          "46": 97,
+          "47": 72,
+          "48": 20,
+          "49": 13,
+          "50": 15,
+          "51": 12,
+          "52": 14,
+          "53": 18,
+          "54": 19,
+          "55": 14,
+          "56": 26,
+          "57": 28,
+          "58": 29,
+          "59": 33,
+          "60": 30,
+          "61": 24,
+          "62": 52,
+          "63": 72,
+          "64": 112,
+          "65": 125,
+          "66": 127,
+          "67": 104,
+          "68": 152,
+          "69": 146,
+          "70": 127,
+          "71": 162,
+          "72": 373,
+          "73": 588,
+          "74": 11
+        }
+      },
+      "double_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 32.61777553763441,
+        "mismatch_channels": 3910,
+        "signed_code_counts": {
+          "-74": 21,
+          "-73": 389,
+          "-72": 110,
+          "-71": 45,
+          "-70": 42,
+          "-69": 52,
+          "-68": 85,
+          "-67": 100,
+          "-66": 71,
+          "-65": 80,
+          "-64": 86,
+          "-63": 56,
+          "-62": 56,
+          "-61": 143,
+          "-60": 198,
+          "-59": 97,
+          "-58": 66,
+          "-57": 54,
+          "-56": 46,
+          "-55": 52,
+          "-54": 49,
+          "-53": 89,
+          "-52": 111,
+          "-51": 91,
+          "-50": 76,
+          "-49": 66,
+          "-48": 74,
+          "-47": 74,
+          "-46": 64,
+          "-45": 94,
+          "-44": 69,
+          "-43": 62,
+          "-42": 99,
+          "-41": 102,
+          "-40": 84,
+          "-39": 109,
+          "-38": 69,
+          "-37": 33,
+          "-36": 23,
+          "-35": 20,
+          "-34": 17,
+          "-33": 19,
+          "-32": 16,
+          "-31": 10,
+          "-30": 5,
+          "-29": 7,
+          "-28": 6,
+          "-27": 2,
+          "-26": 6,
+          "-25": 6,
+          "-24": 14,
+          "-23": 13,
+          "-22": 3,
+          "-21": 3,
+          "-20": 12,
+          "-19": 4,
+          "-18": 10,
+          "-17": 7,
+          "-16": 22,
+          "-15": 13,
+          "-14": 7,
+          "-13": 9,
+          "-12": 52,
+          "-11": 7,
+          "-10": 15,
+          "-9": 15,
+          "-8": 10,
+          "-7": 13,
+          "-6": 32,
+          "-5": 20,
+          "-4": 14,
+          "-3": 79,
+          "-2": 45,
+          "-1": 90,
+          "0": 2042
+        }
+      },
+      "black_input_pixels": 57,
+      "black_linear_rgb_max_abs": 0.0,
+      "black_png_max_code": 0,
+      "linear_channels_above1": 1048,
+      "above1_png_all255": true,
+      "linear_rgb_range": [
+        0.0,
+        1.1171875
+      ],
+      "alpha_half_all1": true,
+      "alpha_png_all255": true,
+      "groups": [
+        {
+          "name": "real-30-440",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.0265282583621684,
+            "mismatch_channels": 23,
+            "signed_code_counts": {
+              "-1": 23,
+              "0": 844
+            }
+          }
+        },
+        {
+          "name": "real-100-660",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.040369088811995385,
+            "mismatch_channels": 35,
+            "signed_code_counts": {
+              "-1": 35,
+              "0": 832
+            }
+          }
+        },
+        {
+          "name": "real-200-620",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.06228373702422145,
+            "mismatch_channels": 54,
+            "signed_code_counts": {
+              "-1": 54,
+              "0": 813
+            }
+          }
+        },
+        {
+          "name": "fixed-boundaries",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 45
+            }
+          }
+        },
+        {
+          "name": "gray-log-ramp",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.0038910505836575876,
+            "mismatch_channels": 3,
+            "signed_code_counts": {
+              "-1": 3,
+              "0": 768
+            }
+          }
+        },
+        {
+          "name": "lut-cell-half-ulp-brackets",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.02546296296296296,
+            "mismatch_channels": 22,
+            "signed_code_counts": {
+              "-1": 22,
+              "0": 842
+            }
+          }
+        },
+        {
+          "name": "deterministic-hdr",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.010416666666666666,
+            "mismatch_channels": 16,
+            "signed_code_counts": {
+              "-1": 16,
+              "0": 1520
+            }
+          }
+        },
+        {
+          "name": "padding",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 135
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "captured-outdoor",
+      "hashes_match": true,
+      "before_exact_input": true,
+      "state_matches": true,
+      "single_srgb": {
+        "max_abs_codes": 1,
+        "mean_abs_codes": 0.024361559139784945,
+        "mismatch_channels": 145,
+        "signed_code_counts": {
+          "-1": 145,
+          "0": 5807
+        }
+      },
+      "no_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 33.770833333333336,
+        "mismatch_channels": 3952,
+        "signed_code_counts": {
+          "0": 2000,
+          "1": 43,
+          "2": 98,
+          "3": 55,
+          "4": 18,
+          "5": 22,
+          "6": 24,
+          "7": 57,
+          "8": 17,
+          "9": 59,
+          "10": 42,
+          "11": 44,
+          "12": 49,
+          "13": 52,
+          "14": 33,
+          "15": 27,
+          "16": 30,
+          "17": 17,
+          "18": 13,
+          "19": 13,
+          "20": 14,
+          "21": 10,
+          "22": 10,
+          "23": 25,
+          "24": 64,
+          "25": 24,
+          "26": 21,
+          "27": 29,
+          "28": 32,
+          "29": 20,
+          "30": 19,
+          "31": 29,
+          "32": 26,
+          "33": 17,
+          "34": 16,
+          "35": 16,
+          "36": 10,
+          "37": 16,
+          "38": 14,
+          "39": 11,
+          "40": 16,
+          "41": 11,
+          "42": 23,
+          "43": 28,
+          "44": 32,
+          "45": 92,
+          "46": 93,
+          "47": 75,
+          "48": 20,
+          "49": 14,
+          "50": 14,
+          "51": 10,
+          "52": 17,
+          "53": 16,
+          "54": 19,
+          "55": 14,
+          "56": 25,
+          "57": 29,
+          "58": 27,
+          "59": 36,
+          "60": 30,
+          "61": 25,
+          "62": 44,
+          "63": 79,
+          "64": 112,
+          "65": 119,
+          "66": 134,
+          "67": 97,
+          "68": 153,
+          "69": 153,
+          "70": 124,
+          "71": 166,
+          "72": 371,
+          "73": 588,
+          "74": 10
+        }
+      },
+      "double_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 32.614583333333336,
+        "mismatch_channels": 3910,
+        "signed_code_counts": {
+          "-74": 19,
+          "-73": 392,
+          "-72": 108,
+          "-71": 48,
+          "-70": 39,
+          "-69": 51,
+          "-68": 82,
+          "-67": 103,
+          "-66": 72,
+          "-65": 77,
+          "-64": 91,
+          "-63": 53,
+          "-62": 59,
+          "-61": 140,
+          "-60": 198,
+          "-59": 102,
+          "-58": 61,
+          "-57": 50,
+          "-56": 48,
+          "-55": 54,
+          "-54": 46,
+          "-53": 100,
+          "-52": 99,
+          "-51": 98,
+          "-50": 78,
+          "-49": 58,
+          "-48": 75,
+          "-47": 72,
+          "-46": 65,
+          "-45": 98,
+          "-44": 72,
+          "-43": 67,
+          "-42": 95,
+          "-41": 98,
+          "-40": 94,
+          "-39": 105,
+          "-38": 65,
+          "-37": 32,
+          "-36": 23,
+          "-35": 20,
+          "-34": 17,
+          "-33": 20,
+          "-32": 14,
+          "-31": 11,
+          "-30": 5,
+          "-29": 7,
+          "-28": 7,
+          "-27": 2,
+          "-26": 5,
+          "-25": 7,
+          "-24": 14,
+          "-23": 12,
+          "-22": 3,
+          "-21": 3,
+          "-20": 12,
+          "-19": 4,
+          "-18": 10,
+          "-17": 7,
+          "-16": 22,
+          "-15": 13,
+          "-14": 7,
+          "-13": 9,
+          "-12": 52,
+          "-11": 8,
+          "-10": 14,
+          "-9": 15,
+          "-8": 10,
+          "-7": 13,
+          "-6": 32,
+          "-5": 20,
+          "-4": 14,
+          "-3": 80,
+          "-2": 45,
+          "-1": 89,
+          "0": 2042
+        }
+      },
+      "black_input_pixels": 57,
+      "black_linear_rgb_max_abs": 0.0,
+      "black_png_max_code": 0,
+      "linear_channels_above1": 1048,
+      "above1_png_all255": true,
+      "linear_rgb_range": [
+        0.0,
+        1.1171875
+      ],
+      "alpha_half_all1": true,
+      "alpha_png_all255": true,
+      "groups": [
+        {
+          "name": "real-30-440",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.03806228373702422,
+            "mismatch_channels": 33,
+            "signed_code_counts": {
+              "-1": 33,
+              "0": 834
+            }
+          }
+        },
+        {
+          "name": "real-100-660",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.03460207612456748,
+            "mismatch_channels": 30,
+            "signed_code_counts": {
+              "-1": 30,
+              "0": 837
+            }
+          }
+        },
+        {
+          "name": "real-200-620",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.05651672433679354,
+            "mismatch_channels": 49,
+            "signed_code_counts": {
+              "-1": 49,
+              "0": 818
+            }
+          }
+        },
+        {
+          "name": "fixed-boundaries",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 45
+            }
+          }
+        },
+        {
+          "name": "gray-log-ramp",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.005188067444876783,
+            "mismatch_channels": 4,
+            "signed_code_counts": {
+              "-1": 4,
+              "0": 767
+            }
+          }
+        },
+        {
+          "name": "lut-cell-half-ulp-brackets",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.018518518518518517,
+            "mismatch_channels": 16,
+            "signed_code_counts": {
+              "-1": 16,
+              "0": 848
+            }
+          }
+        },
+        {
+          "name": "deterministic-hdr",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.008463541666666666,
+            "mismatch_channels": 13,
+            "signed_code_counts": {
+              "-1": 13,
+              "0": 1523
+            }
+          }
+        },
+        {
+          "name": "padding",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 135
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "generated-indoor",
+      "hashes_match": true,
+      "before_exact_input": true,
+      "state_matches": true,
+      "single_srgb": {
+        "max_abs_codes": 1,
+        "mean_abs_codes": 0.025369623655913977,
+        "mismatch_channels": 151,
+        "signed_code_counts": {
+          "-1": 151,
+          "0": 5801
+        }
+      },
+      "no_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 33.98924731182796,
+        "mismatch_channels": 4006,
+        "signed_code_counts": {
+          "0": 1946,
+          "1": 56,
+          "2": 101,
+          "3": 55,
+          "4": 19,
+          "5": 31,
+          "6": 27,
+          "7": 55,
+          "8": 15,
+          "9": 61,
+          "10": 42,
+          "11": 46,
+          "12": 51,
+          "13": 49,
+          "14": 38,
+          "15": 27,
+          "16": 35,
+          "17": 15,
+          "18": 15,
+          "19": 17,
+          "20": 17,
+          "21": 11,
+          "22": 9,
+          "23": 21,
+          "24": 60,
+          "25": 24,
+          "26": 18,
+          "27": 30,
+          "28": 30,
+          "29": 17,
+          "30": 22,
+          "31": 32,
+          "32": 32,
+          "33": 17,
+          "34": 16,
+          "35": 17,
+          "36": 13,
+          "37": 12,
+          "38": 17,
+          "39": 11,
+          "40": 16,
+          "41": 12,
+          "42": 14,
+          "43": 13,
+          "44": 25,
+          "45": 93,
+          "46": 100,
+          "47": 72,
+          "48": 23,
+          "49": 14,
+          "50": 15,
+          "51": 15,
+          "52": 14,
+          "53": 23,
+          "54": 17,
+          "55": 17,
+          "56": 28,
+          "57": 33,
+          "58": 35,
+          "59": 37,
+          "60": 30,
+          "61": 24,
+          "62": 52,
+          "63": 74,
+          "64": 111,
+          "65": 127,
+          "66": 127,
+          "67": 104,
+          "68": 151,
+          "69": 145,
+          "70": 127,
+          "71": 164,
+          "72": 373,
+          "73": 589,
+          "74": 11
+        }
+      },
+      "double_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 32.988743279569896,
+        "mismatch_channels": 3975,
+        "signed_code_counts": {
+          "-74": 24,
+          "-73": 383,
+          "-72": 119,
+          "-71": 46,
+          "-70": 43,
+          "-69": 64,
+          "-68": 85,
+          "-67": 96,
+          "-66": 69,
+          "-65": 78,
+          "-64": 77,
+          "-63": 55,
+          "-62": 58,
+          "-61": 147,
+          "-60": 200,
+          "-59": 97,
+          "-58": 68,
+          "-57": 56,
+          "-56": 48,
+          "-55": 53,
+          "-54": 50,
+          "-53": 89,
+          "-52": 112,
+          "-51": 94,
+          "-50": 78,
+          "-49": 64,
+          "-48": 75,
+          "-47": 73,
+          "-46": 65,
+          "-45": 95,
+          "-44": 69,
+          "-43": 65,
+          "-42": 100,
+          "-41": 101,
+          "-40": 83,
+          "-39": 109,
+          "-38": 72,
+          "-37": 31,
+          "-36": 26,
+          "-35": 21,
+          "-34": 18,
+          "-33": 21,
+          "-32": 15,
+          "-31": 12,
+          "-30": 6,
+          "-29": 8,
+          "-28": 7,
+          "-27": 4,
+          "-26": 6,
+          "-25": 7,
+          "-24": 12,
+          "-23": 12,
+          "-22": 5,
+          "-21": 5,
+          "-20": 11,
+          "-19": 4,
+          "-18": 10,
+          "-17": 7,
+          "-16": 21,
+          "-15": 13,
+          "-14": 10,
+          "-13": 10,
+          "-12": 57,
+          "-11": 6,
+          "-10": 17,
+          "-9": 16,
+          "-8": 10,
+          "-7": 16,
+          "-6": 37,
+          "-5": 20,
+          "-4": 16,
+          "-3": 77,
+          "-2": 43,
+          "-1": 98,
+          "0": 1977
+        }
+      },
+      "black_input_pixels": 57,
+      "black_linear_rgb_max_abs": 0.0,
+      "black_png_max_code": 0,
+      "linear_channels_above1": 1048,
+      "above1_png_all255": true,
+      "linear_rgb_range": [
+        0.0,
+        1.1171875
+      ],
+      "alpha_half_all1": true,
+      "alpha_png_all255": true,
+      "groups": [
+        {
+          "name": "real-30-440",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.0265282583621684,
+            "mismatch_channels": 23,
+            "signed_code_counts": {
+              "-1": 23,
+              "0": 844
+            }
+          }
+        },
+        {
+          "name": "real-100-660",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.040369088811995385,
+            "mismatch_channels": 35,
+            "signed_code_counts": {
+              "-1": 35,
+              "0": 832
+            }
+          }
+        },
+        {
+          "name": "real-200-620",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.06228373702422145,
+            "mismatch_channels": 54,
+            "signed_code_counts": {
+              "-1": 54,
+              "0": 813
+            }
+          }
+        },
+        {
+          "name": "fixed-boundaries",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 45
+            }
+          }
+        },
+        {
+          "name": "gray-log-ramp",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.005188067444876783,
+            "mismatch_channels": 4,
+            "signed_code_counts": {
+              "-1": 4,
+              "0": 767
+            }
+          }
+        },
+        {
+          "name": "lut-cell-half-ulp-brackets",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.023148148148148147,
+            "mismatch_channels": 20,
+            "signed_code_counts": {
+              "-1": 20,
+              "0": 844
+            }
+          }
+        },
+        {
+          "name": "deterministic-hdr",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.009765625,
+            "mismatch_channels": 15,
+            "signed_code_counts": {
+              "-1": 15,
+              "0": 1521
+            }
+          }
+        },
+        {
+          "name": "padding",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 135
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "forced-analytic-fallback",
+      "hashes_match": true,
+      "before_exact_input": true,
+      "state_matches": true,
+      "single_srgb": {
+        "max_abs_codes": 1,
+        "mean_abs_codes": 0.018481182795698926,
+        "mismatch_channels": 110,
+        "signed_code_counts": {
+          "-1": 110,
+          "0": 5842
+        }
+      },
+      "no_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 33.04939516129032,
+        "mismatch_channels": 3540,
+        "signed_code_counts": {
+          "0": 2412,
+          "1": 40,
+          "2": 25,
+          "3": 31,
+          "4": 17,
+          "5": 28,
+          "6": 21,
+          "7": 27,
+          "8": 4,
+          "9": 19,
+          "10": 10,
+          "11": 18,
+          "12": 16,
+          "13": 12,
+          "14": 14,
+          "15": 17,
+          "16": 19,
+          "17": 14,
+          "18": 12,
+          "19": 7,
+          "20": 11,
+          "21": 11,
+          "22": 11,
+          "23": 20,
+          "24": 19,
+          "25": 24,
+          "26": 22,
+          "27": 15,
+          "28": 24,
+          "29": 19,
+          "30": 18,
+          "31": 29,
+          "32": 24,
+          "33": 12,
+          "34": 17,
+          "35": 24,
+          "36": 15,
+          "37": 11,
+          "38": 14,
+          "39": 15,
+          "40": 18,
+          "41": 17,
+          "42": 17,
+          "43": 44,
+          "44": 33,
+          "45": 149,
+          "46": 45,
+          "47": 64,
+          "48": 25,
+          "49": 7,
+          "50": 15,
+          "51": 14,
+          "52": 18,
+          "53": 18,
+          "54": 13,
+          "55": 15,
+          "56": 28,
+          "57": 20,
+          "58": 23,
+          "59": 43,
+          "60": 25,
+          "61": 42,
+          "62": 57,
+          "63": 109,
+          "64": 104,
+          "65": 113,
+          "66": 118,
+          "67": 91,
+          "68": 143,
+          "69": 154,
+          "70": 108,
+          "71": 167,
+          "72": 390,
+          "73": 576,
+          "74": 11
+        }
+      },
+      "double_encode": {
+        "max_abs_codes": 74,
+        "mean_abs_codes": 30.61105510752688,
+        "mismatch_channels": 3560,
+        "signed_code_counts": {
+          "-74": 28,
+          "-73": 361,
+          "-72": 144,
+          "-71": 60,
+          "-70": 36,
+          "-69": 47,
+          "-68": 87,
+          "-67": 95,
+          "-66": 58,
+          "-65": 81,
+          "-64": 61,
+          "-63": 77,
+          "-62": 65,
+          "-61": 186,
+          "-60": 170,
+          "-59": 58,
+          "-58": 61,
+          "-57": 53,
+          "-56": 33,
+          "-55": 51,
+          "-54": 39,
+          "-53": 80,
+          "-52": 86,
+          "-51": 63,
+          "-50": 56,
+          "-49": 41,
+          "-48": 54,
+          "-47": 50,
+          "-46": 52,
+          "-45": 72,
+          "-44": 56,
+          "-43": 63,
+          "-42": 75,
+          "-41": 93,
+          "-40": 93,
+          "-39": 107,
+          "-38": 95,
+          "-37": 44,
+          "-36": 18,
+          "-35": 28,
+          "-34": 17,
+          "-33": 26,
+          "-32": 12,
+          "-31": 18,
+          "-30": 5,
+          "-29": 8,
+          "-28": 8,
+          "-27": 3,
+          "-26": 6,
+          "-25": 4,
+          "-24": 14,
+          "-23": 11,
+          "-22": 7,
+          "-21": 4,
+          "-20": 10,
+          "-19": 2,
+          "-18": 13,
+          "-17": 6,
+          "-16": 18,
+          "-15": 11,
+          "-14": 12,
+          "-13": 14,
+          "-12": 13,
+          "-11": 7,
+          "-10": 11,
+          "-9": 13,
+          "-8": 8,
+          "-7": 14,
+          "-6": 34,
+          "-5": 15,
+          "-4": 18,
+          "-3": 39,
+          "-2": 36,
+          "-1": 46,
+          "0": 2392
+        }
+      },
+      "black_input_pixels": 57,
+      "black_linear_rgb_max_abs": 0.0,
+      "black_png_max_code": 0,
+      "linear_channels_above1": 1214,
+      "above1_png_all255": true,
+      "linear_rgb_range": [
+        0.0,
+        1.517578125
+      ],
+      "alpha_half_all1": true,
+      "alpha_png_all255": true,
+      "groups": [
+        {
+          "name": "real-30-440",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.01845444059976932,
+            "mismatch_channels": 16,
+            "signed_code_counts": {
+              "-1": 16,
+              "0": 851
+            }
+          }
+        },
+        {
+          "name": "real-100-660",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.03806228373702422,
+            "mismatch_channels": 33,
+            "signed_code_counts": {
+              "-1": 33,
+              "0": 834
+            }
+          }
+        },
+        {
+          "name": "real-200-620",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.03460207612456748,
+            "mismatch_channels": 30,
+            "signed_code_counts": {
+              "-1": 30,
+              "0": 837
+            }
+          }
+        },
+        {
+          "name": "fixed-boundaries",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 45
+            }
+          }
+        },
+        {
+          "name": "gray-log-ramp",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.005188067444876783,
+            "mismatch_channels": 4,
+            "signed_code_counts": {
+              "-1": 4,
+              "0": 767
+            }
+          }
+        },
+        {
+          "name": "lut-cell-half-ulp-brackets",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.013888888888888888,
+            "mismatch_channels": 12,
+            "signed_code_counts": {
+              "-1": 12,
+              "0": 852
+            }
+          }
+        },
+        {
+          "name": "deterministic-hdr",
+          "single_srgb": {
+            "max_abs_codes": 1,
+            "mean_abs_codes": 0.009765625,
+            "mismatch_channels": 15,
+            "signed_code_counts": {
+              "-1": 15,
+              "0": 1521
+            }
+          }
+        },
+        {
+          "name": "padding",
+          "single_srgb": {
+            "max_abs_codes": 0,
+            "mean_abs_codes": 0.0,
+            "mismatch_channels": 0,
+            "signed_code_counts": {
+              "0": 135
+            }
+          }
+        }
+      ],
+      "exact_frozen_gpu_analytic": true
+    }
+  ],
+  "failures": [],
+  "previous_v1_failure_retained": "display-v1 failed because original scene texture lacked CAN_COPY_FROM; v1 files unchanged. v2 uses compute copy to an owned readback texture.",
+  "single_encode_criterion": "Within1 code after ideal sRGB OETF and nearest UNorm8. Exact matches are reported separately; no/double alternatives compared explicitly.",
+  "passed": true
+}

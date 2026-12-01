@@ -1,0 +1,204 @@
+{
+  "schema": "film_lut_20261201_compact_evidence_v1",
+  "date": "2026-12-01",
+  "scope": "Measured Godot Film analytic versus generated 32^3 LUT; metadata only.",
+  "local_gpu": {
+    "valid_pixels": 1939,
+    "strict_initial": {
+      "passed": 53,
+      "total": 57,
+      "failure_count": 4,
+      "strict_pass": false
+    },
+    "strict_with_alpha": {
+      "passed": 56,
+      "total": 60,
+      "failure_count": 4,
+      "strict_pass": false
+    },
+    "failures": [
+      "native GPU sampling strict3e-5",
+      "native half within arithmetic plus storage bound",
+      "generated GPU sampler strict3e-5",
+      "generated half within arithmetic plus storage bound"
+    ],
+    "nearest_fraction_bits": 8,
+    "fraction_step": 0.00390625,
+    "fitted_sampler_max_linear_residual": {
+      "native": 4.4910327590130805e-07,
+      "generated": 4.4910327590130805e-07
+    },
+    "fitted_sampler_channels_over_1e6": {
+      "native": 0,
+      "generated": 0
+    },
+    "midpoint_tie_rule": "Nearest-even/up indistinguishable in these fixtures.",
+    "actual_half_vs_same_run_float_rtz_bit_exact": {
+      "native": true,
+      "generated": true
+    },
+    "half_checked_channels_per_mode": 7936,
+    "ideal_continuous_trilinear_failures_preserved": true
+  },
+  "generated_table": {
+    "outdoor_vs_cpu_max_10bit_code_error": 1,
+    "outdoor_vs_cpu_nonzero_rgb_channels": 13,
+    "indoor_vs_cpu_max_10bit_code_error": 1,
+    "indoor_vs_cpu_nonzero_rgb_channels": 13,
+    "native_minus_generated_gpu_signed_code_histogram": {
+      "-1": 8062,
+      "0": 90242
+    },
+    "native_minus_cpu_rne_signed_code_histogram": {
+      "-1": 8063,
+      "0": 90241
+    },
+    "systematic_negative_one_code_difference_unresolved": true,
+    "not_explained_by_sampler": true,
+    "do_not_add_empirical_bias": true
+  },
+  "scenes": {
+    "youxian": {
+      "original_strict_pass": false,
+      "original_failure_count": 5,
+      "original_failures": [
+        "03-generated vs 04-generated-repeat: T4_sha differs",
+        "03-generated vs 04-generated-repeat: T5_sha differs",
+        "03-generated vs 04-generated-repeat: png_pixels_sha differs",
+        "00-analytic vs 03-generated: T4_sha differs",
+        "03-generated vs 05-captured: T4_sha differs"
+      ],
+      "independent_integrity": {
+        "passed": 155,
+        "total": 155
+      },
+      "crossmode_full_t4_different_pixels": 51,
+      "full_pixels": 3686400,
+      "crossmode_full_t4_difference_bbox_inclusive": [
+        87,
+        1193,
+        96,
+        1198
+      ],
+      "crossmode_full_t4_max_abs": 0.003662109375,
+      "generated_repeat_png_different_pixels": 20,
+      "generated_repeat_png_max_code_delta": 1.0,
+      "all_three_fixed_roi_t4_same_input": true,
+      "all_three_fixed_roi_generated_t5_repeat_exact": true,
+      "old_analytic_repeat_mode0_restore_png_exact": true,
+      "scene_prediction": {
+        "rgb_channels": 11059200,
+        "different_half_codes": 3992,
+        "rtz_preimage_gap_over_1e6_channels": 1477,
+        "max_rtz_preimage_gap": 0.0007250607013702393,
+        "failing_pixel_max_nearest_weight_midpoint_distance_texels": 3.814697265625e-06,
+        "coordinate_sensitivity_epsilon_texels": 4e-06,
+        "remaining_pixels_over_1e6_with_bounded_coordinate_choice": 0,
+        "strict_prediction_claimed": false
+      },
+      "water_patch": {
+        "box_exclusive_end": [
+          80,
+          450,
+          220,
+          650
+        ],
+        "same_t4_input": true,
+        "mean_encoded_before": [
+          0.2545977644241405,
+          0.6352787836240628,
+          0.7635144403203054
+        ],
+        "mean_encoded_after": [
+          0.2603513510454408,
+          0.6356520373004565,
+          0.7616182381257508
+        ],
+        "mean_linear_luminance_delta": -5.2986389258503927e-05,
+        "red_zero_before": 2223,
+        "red_zero_after": 0,
+        "final_png_mean_absolute_code_delta": 1.0882023809523809,
+        "final_png_max_code_delta": 21.0,
+        "mask": "Manually selected open-water patch, not a material segmentation."
+      },
+      "indoor_captured_request_effective_table": "generated_indoor",
+      "outdoor_restore_effective_table": "generated_outdoor"
+    },
+    "wuming": {
+      "original_strict_pass": true,
+      "original_failure_count": 0,
+      "original_failures": [],
+      "independent_integrity": {
+        "passed": 155,
+        "total": 155
+      },
+      "crossmode_full_t4_different_pixels": 0,
+      "full_pixels": 3686400,
+      "crossmode_full_t4_difference_bbox_inclusive": null,
+      "crossmode_full_t4_max_abs": 0.0,
+      "generated_repeat_png_different_pixels": 0,
+      "generated_repeat_png_max_code_delta": 0.0,
+      "all_three_fixed_roi_t4_same_input": true,
+      "all_three_fixed_roi_generated_t5_repeat_exact": true,
+      "old_analytic_repeat_mode0_restore_png_exact": true,
+      "scene_prediction": {
+        "rgb_channels": 11059200,
+        "different_half_codes": 3553,
+        "rtz_preimage_gap_over_1e6_channels": 1349,
+        "max_rtz_preimage_gap": 0.000715106725692749,
+        "failing_pixel_max_nearest_weight_midpoint_distance_texels": 3.814697265625e-06,
+        "coordinate_sensitivity_epsilon_texels": 4e-06,
+        "remaining_pixels_over_1e6_with_bounded_coordinate_choice": 0,
+        "strict_prediction_claimed": false
+      },
+      "water_patch": {
+        "box_exclusive_end": [
+          1120,
+          480,
+          1420,
+          650
+        ],
+        "same_t4_input": true,
+        "mean_encoded_before": [
+          0.3621962316805434,
+          0.7725168919312305,
+          0.8846887323189051
+        ],
+        "mean_encoded_after": [
+          0.36831687131961316,
+          0.7720755490118593,
+          0.8824887171175229
+        ],
+        "mean_linear_luminance_delta": -0.00012272498557894831,
+        "red_zero_before": 0,
+        "red_zero_after": 0,
+        "final_png_mean_absolute_code_delta": 0.8021960784313725,
+        "final_png_max_code_delta": 10.0,
+        "mask": "Manually selected open-water patch, not a material segmentation."
+      },
+      "indoor_captured_request_effective_table": "generated_indoor",
+      "outdoor_restore_effective_table": "generated_outdoor",
+      "fixed_roi_limitation": "Fixed legacy coordinates (30,440),(100,660),(200,620) lie on ship/context in this camera, not the main open water; use visually selected water patch/crop separately."
+    }
+  },
+  "limits": [
+    "Technical checks are not artistic acceptance or whole-water restoration.",
+    "Before/after previews are both Godot; neither is a native game screenshot.",
+    "Full original D3D sampler/FXAA/final display chain remains unproven.",
+    "Local continuous ideal oracle strict failures are retained; fitted hardware model is separate diagnosis.",
+    "Scene prediction uses isolated GPU actual generated table; scene-specific table bytes were not saved.",
+    "Scene coordinate interval diagnosis is sensitivity evidence, not a replacement deterministic oracle.",
+    "House tests explicitly switch state; they do not establish continuous traversal.",
+    "No claim about deployed production acceptance is included in this pre-deployment scene evidence."
+  ],
+  "source_report_sha256": {
+    "gpu-v1/independent-film-gpu-check.json": "5d0b5d267b9a3911d1154ccc360f480daf1c7cd5cdf41d2646b885bf51e27786",
+    "gpu-v1/independent-film-gpu-check-with-alpha.json": "eafcb5baafbe39958ad10c3bd99c972c09cbc1015ffa1887c0fd18ea153b7847",
+    "gpu-v1/independent-sampler-precision-diagnosis.json": "c08f4cf6ab7971e899935d06c128ccbc42f634944cecbdde5a2988c7ab484256",
+    "review/quantization-review.json": "c2143ebe3731291dcbf26be9af9880f4efefe3abbb3c1d739b4e83597823e907",
+    "preview/scene-audit/youxian-scene-cpu-audit.json": "c06dea79e681f1bcacbcaf87c309d6f8287cfc3b8bf7dbdd9fc359fa30c75dbb",
+    "preview/scene-audit/wuming-scene-cpu-audit.json": "95a50a6e8d622a74d27c881004444a601e1958ee00936631545ddf19cab31561",
+    "preview/scene-audit/youxian-scene-boundary-diagnosis.json": "e353bf03c0845c49900d49a64a8b4707e10a469eecad36f542d71f79213a236c",
+    "preview/scene-audit/wuming-scene-boundary-diagnosis.json": "34a13aebda200e1ce9dcd807dff5af2a4dbe6dbbbfdc8bf969fdcbc1176e1890"
+  }
+}

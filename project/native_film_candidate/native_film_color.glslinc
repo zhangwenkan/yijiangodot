@@ -1,0 +1,42 @@
+// Native e19448/e19473 DXBC exact literals. All LUT texels contain encoded SDR.
+// This is a finite 32^3 LUT contract, not per-pixel analytic grading.
+vec3 native_film_encode_srgb(vec3 linear_color) {
+    vec3 c = max(linear_color, vec3(0.0));
+    vec3 lo = c * uintBitsToFloat(0x414eb852u); // 12.92
+    vec3 hi = exp2(log2(max(c, vec3(1.17549435e-38))) * uintBitsToFloat(0x3ed55555u));
+    hi = hi * uintBitsToFloat(0x3f870a3du) + uintBitsToFloat(0xbd6147aeu);
+    return mix(lo, hi, greaterThanEqual(c, vec3(uintBitsToFloat(0x3b4d2bedu))));
+}
+
+vec3 native_film_decode_srgb(vec3 encoded_color) {
+    // Godot's following LINEAR tonemapper expects display-linear sRGB.
+    // Preserve encoded values >1 until the eventual display output clips them.
+    vec3 c = max(encoded_color, vec3(0.0));
+    vec3 lo = c / 12.92;
+    vec3 hi = pow((c + vec3(0.055)) / 1.055, vec3(2.4));
+    return mix(lo, hi, greaterThan(c, vec3(0.04045)));
+}
+
+vec3 native_film_lut_coordinate(vec3 nonnegative_hdr) {
+    vec3 address = log2(nonnegative_hdr + vec3(uintBitsToFloat(0x3b2ed4e7u)));
+    address = clamp(address * uintBitsToFloat(0x3d924925u) + uintBitsToFloat(0x3f1c589au), 0.0, 1.0);
+    // 31/32 scale and 1/(2*32) offset: RGB map to xyz texel centers.
+    return address * uintBitsToFloat(0x3f780000u) + uintBitsToFloat(0x3c800000u);
+}
+
+vec3 native_film_grid_hdr(ivec3 texel) {
+    // Match e19448's interpolated x/y and uint array-slice z operations.
+    vec2 uv = (vec2(texel.xy) + vec2(0.5)) / 32.0;
+    vec3 grid;
+    grid.xy = uv * uintBitsToFloat(0x3f842108u) + uintBitsToFloat(0xbc842108u);
+    grid.z = float(texel.z) * uintBitsToFloat(0x3d042108u);
+    vec3 hdr = exp2((grid + uintBitsToFloat(0xbede378eu)) * uintBitsToFloat(0x41600000u));
+    return hdr * uintBitsToFloat(0x3e3851ecu) + uintBitsToFloat(0xbb2ed4e7u);
+}
+
+vec3 native_film_store_rgb10(vec3 display_linear) {
+    vec3 encoded = native_film_encode_srgb(display_linear) * uintBitsToFloat(0x3f73cf3eu);
+    // Explicit native R10G10B10A2_UNORM precision, retained in an RGBA32F texture.
+    // Never use RGBA16F here: it adds a second, different quantization.
+    return roundEven(clamp(encoded, 0.0, 1.0) * 1023.0) / 1023.0;
+}

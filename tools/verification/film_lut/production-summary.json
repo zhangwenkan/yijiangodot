@@ -1,0 +1,20 @@
+{
+  "runtime_failures": [
+    "youxian: F9 image restoration differs"
+  ],
+  "maps": {
+    "wuming": {
+      "different_pixels": 0,
+      "max_code_delta": 0
+    },
+    "youxian": {
+      "different_pixels": 12,
+      "max_code_delta": 1
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "all_house_correct": true,
+  "reload_default": true,
+  "shutdown_restored": true
+}

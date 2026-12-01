@@ -24,6 +24,8 @@
 
 WASD／方向键行走，F 自由观察，Home 回码头，Tab 隐藏界面。引擎需放入 `tools/godot/`；也可用同版本编辑器直接打开 `project/project.godot`。启动日志保存在本地 `artifacts/wandering-original-worlds-review/launch-logs/`。
 
+默认调色使用按原参数生成的32³查色表；**F9**切换旧解析调色与查色表调色，普通试玩入口即可比较。F8水面反射候选保持独立。
+
 ## Git 范围
 
 `.gitignore` 排除 `artifacts/`、`workbench/`、`migration/`、运行大资产、Blender 源文件、引擎程序和 `.godot/` 缓存。它只控制提交范围，不删除本地文件。脚本 `.uid`、Shader 导入设置、相关第三方许可证和代码所需的小型配置均保留。
@@ -47,3 +49,5 @@ WASD／方向键行走，F 自由观察，Home 回码头，Tab 隐藏界面。�
 2026-12-01 后续修正主 Water 自动 LOD 导致的 UV/反光位置偏差，成对更新两图 cube/SH9；增加可按 F8 切换的反射候选。默认重载及状态恢复通过，偏蓝偏亮仍未完全解决。见 [水面反射进展](docs/WATER_REFLECTION_20261201.md)。
 
 2026-12-01 继续核对原版水层、景深与实际调色 LUT：发现解析 Film 与原版有限查色表在当前局部水色上有红通道截断差异；曝光、暗角和景深比例已核准。本轮仅研究，尚未部署 LUT，重复失败及时间未完全同步的限制保留。见 [水层与后期研究](docs/WATER_LAYER_DOF_20261201.md)。
+
+2026-12-01 后续已部署室内外有限Film LUT与F9对照，实际GPU和最终显示编码已核对；局部截色改善幅度较小，整体水色仍未复原，游仙重复失败与原表低1码的差异保留。见 [LUT实施与验证](docs/FILM_LUT_20261201.md)。

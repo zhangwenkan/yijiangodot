@@ -392,7 +392,7 @@ func _build_ui() -> void:
 	viewpoint_picker.item_selected.connect(_select_viewpoint)
 	buttons.add_child(viewpoint_picker)
 	var hint := Label.new()
-	hint.text = "WASD / 方向键：行走　F：自由观察　滚轮：远近　F7：下个地点　Home：码头　Tab：界面"
+	hint.text = "WASD / 方向键：行走　F：自由观察　滚轮：远近　F7：下个地点　F9：调色对照　Home：码头　Tab：界面"
 	hint.add_theme_font_size_override("font_size", 16)
 	stack.add_child(hint)
 	var note := Label.new()
@@ -426,6 +426,12 @@ func _process(delta: float) -> void:
 			_review_lighting()
 	if is_instance_valid(information):
 		information.text = ("无名岛" if slug == "wuming" else "游仙村") + " · Godot 复原" + (" · 自由观察" if inspection else " · 行走")
+		if is_instance_valid(source_renderer) and source_renderer.film != null:
+			var film_state: Dictionary = source_renderer.film.get_diagnostic_state()
+			var film_label := "查色表调色" if int(film_state.get("effective_mode", -1)) > 0 else "旧版调色"
+			if film_state.get("status", "") == "initializing": film_label = "调色准备中"
+			elif film_state.get("status", "") == "failed": film_label = "调色加载失败"
+			information.text += " · " + film_label
 		coverage.text = status
 	if capture_path != "" and ready_elapsed >= capture_after and is_instance_valid(camera) and not captured:
 		captured = true
@@ -545,6 +551,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			controls.visible = not controls.visible
 		elif event.keycode == KEY_F7 and positions.size() > 1:
 			_select_viewpoint((view_index + 1) % positions.size())
+		elif event.keycode == KEY_F9 and is_instance_valid(source_renderer) and source_renderer.film != null:
+			var film_state: Dictionary = source_renderer.film.get_diagnostic_state()
+			source_renderer.film.set_diagnostic_film_mode(1 if int(film_state.get("requested_mode", 1)) == 0 else 0)
+			get_viewport().set_input_as_handled()
 
 func _select_viewpoint(index: int) -> void:
 	if loading or not is_instance_valid(player) or index >= positions.size():

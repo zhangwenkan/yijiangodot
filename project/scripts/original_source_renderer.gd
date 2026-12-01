@@ -53,6 +53,8 @@ func setup(scene: Node, enable_distortion := false, enable_atmosphere := false) 
 	_viewport.screen_space_aa=Viewport.SCREEN_SPACE_AA_FXAA
 	_viewport.texture_mipmap_bias=effective_bias+0.25
 	film = load("res://native_film_candidate/original_native_film.gd").new()
+	if "--source-film-analytic" in OS.get_cmdline_user_args():
+		film.set_diagnostic_film_mode(0)
 	var vignette_policy := resolve_source_vignette(environments[0].get_meta("ue_postprocess", []))
 	film.set_source_vignette_intensity(float(vignette_policy.intensity))
 	bloom = load("res://native_bloom_candidate/original_native_bloom.gd").new()
