@@ -205,3 +205,12 @@ v1 invocation误传重复exe/--path保留，v2已修正仍失败，不能当devi
 - 新水面对照CMD/--source-water-brdf显式加载候选，F8切0/2、Tab隐藏提示。普通入口不加载。顺序transparent_sky→BRDF→vertex_atmosphere，反序恢复；capture必须明确抑制并恢复EMISSION反射，不能只清RADIANCE。
 - 同raw cube模式1/2才隔离BRDF；模式0/2也包含Godot过滤与raw差异。同输入三点反射红×1.46–1.48、绿基本不变、蓝+1–2%，不是全图提亮47%。整体青蓝/偏亮仍未解决。透明pass实际UBO flags偏移2700、limiter位8；勿用项目全局roughness limiter值误判，E仍1。
 - 候选历史游仙capture前后147px/227channels仅+1/255，右上背景虚焦交界，水域exact；仍保留全图严格失败。v8/v9/v10少量整图差异也未豁免。Rain Z、压缩/WPO、过滤/水层/景深和TLV仍有缺口。无新正常连续录像。详见docs/WATER_REFLECTION_20261201.md及C盘water-contribution-20261129/final-crosscheck。38旧未跟踪UID继续保留、不提交。
+
+## 水层、景深与有限调色 LUT 研究（2026-12-01）
+
+- 本轮仅研究，生产视觉与默认入口未改。Godot23capture有13条全图严格失败，三17×17水域各阶段重复/恢复一致不能豁免。Water/Ocean均覆写33.2740974秒，而Scene UBO/折射仍19.6984329秒；这是诊断混杂，不是已证明生产运行时钟分裂，不据第二点折射大差直接判公式错。
+- Ocean为覆盖合成，三点下层透射约.685/.574/0，不能加法拆光或删层。EdgeFoam fix_alpha_border改5670像素RGB确为输入问题，源11级BC3已恢复但未部署；隔离恢复RGB对三个水域扭曲前后无影响，不能当大块水色主因。
+- 原frame1987事件18936偏移/18948模板回写、18957景深准备、19122景深重组加末尾透明层、19448生成32³LUT、19473Tonemap、19488FXAA已按绑定/反汇编确证。资源ID复用须带事件解释；原Tonemap shader为编码sRGB，GodotT5为display-linear，不能直接相减。RTV srgbCorrected未保存，末端编码仍需验。
+- 原版实际exposure1、vignette.65、居中视口与生产吻合；Film解析核心所有使用常量逐位相同。原景深3220cm、全分辨率无穷远CoC23.069568634px，与Godot32.2m/23.069551468px吻合，未发现倍数错误，但完整景深算法仍缺。
+- **真实差异是解析Film替代有限32³LUT。** 原LUT生成.952381与采样1.05成对，不能单独补亮。真实Godot T4×暗角的第一中心解析R=0、LUT理想插值R=.04412，17×17平均少红约.03682；第二处方向相反。初用preDOF水色作任意函数输入的小差不能排除此因。已量化局部偏青蓝贡献，尚非全场主因或修复完成；下一轮优先同HDR输入GPU LUT隔离A/B，避免二次gamma，再同步诊断水材质/折射时间。
+- 原回放v1长路径错误/冷读失败、v3三个全图稳定失败、v4四个全图/局部失败保留。v4折射后三ROI6读exact，景深前两ROI最多差.000977/.001953，第三exact；只限定局部重复量级，不认全图稳定。LUT/CB/曝光各重复一致。CPU预览两侧来自Godot数据，不是原版截图、未部署、preFXAA。大证据留C盘layer-dof-20261201，摘要docs/WATER_LAYER_DOF_20261201.md；正式孤岛不写，38旧UID不提交，无新正常速度录像。
